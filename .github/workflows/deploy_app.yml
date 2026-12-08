@@ -23,32 +23,46 @@ on:
 
 jobs:
   build:
-    name: Compilar APK Android (Self-Hosted Windows)
-    runs-on: [self-hosted, pc-windows-rckwhalle]
-    timeout-minutes: 15
+    name: Compilar APK Android (GitHub Runner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Fazer checkout do código
         uses: actions/checkout@v4
 
-      - name: Compilar APK Debug com Gradle (Windows)
-        shell: powershell
-        run: .\gradlew.bat app:assembleDebug
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
 
-      - name: Extrair versão e preparar pacotes APK
-        shell: powershell
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Dar permissão de execução ao Gradle Wrapper
+        run: chmod +x gradlew
+
+      - name: Compilar APK Debug
+        run: ./gradlew app:assembleDebug --stacktrace
+
+      - name: Extrair versão do app/build.gradle
+        id: extract_version
         run: |
-          $BuildGradle = Get-Content "app/build.gradle" -Raw
-          if ($BuildGradle -match "versionName\s+['`"]([^'`"\s]+)") {
-              $Version = $Matches[1]
-          } else {
-              $Version = "update"
-          }
-          New-Item -ItemType Directory -Force -Path "apk-package"
-          Copy-Item -Path "app/build/outputs/apk/debug/app-debug.apk" -Destination "apk-package/rckwhalle-$Version.apk" -Force
-          Copy-Item -Path "app/build/outputs/apk/debug/app-debug.apk" -Destination "apk-package/rckwhalle.apk" -Force
-          Write-Host "Versao do aplicativo identificada: $Version"
-          Get-ChildItem -Path "apk-package"
+          VERSION_NAME=$(grep "versionName" app/build.gradle | head -n 1 | cut -d"'" -f2 | awk '{print $1}')
+          if [ -z "$VERSION_NAME" ]; then
+            VERSION_NAME="update"
+          fi
+          echo "VERSION_NAME=$VERSION_NAME" >> $GITHUB_ENV
+          echo "Versão identificada: $VERSION_NAME"
+
+      - name: Copiar e Renomear APK gerado
+        run: |
+          mkdir -p apk-package
+          cp app/build/outputs/apk/debug/app-debug.apk apk-package/rckwhalle-${{ env.VERSION_NAME }}.apk
+          cp app/build/outputs/apk/debug/app-debug.apk apk-package/rckwhalle.apk
+          echo "APKs gerados com sucesso na pasta apk-package:"
+          ls -la apk-package/
 
       - name: Enviar Artefatos do APK
         uses: actions/upload-artifact@v4
