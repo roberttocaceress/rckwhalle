@@ -31,6 +31,19 @@ jobs:
       - name: Fazer checkout do código
         uses: actions/checkout@v4
 
+      - name: Configurar Android SDK local.properties
+        shell: powershell
+        run: |
+          $SdkPath = "C:/Users/User/AppData/Local/Android/Sdk"
+          if (Test-Path "C:\Users\User\AppData\Local\Android\Sdk") {
+              "sdk.dir=$SdkPath" | Out-File -FilePath "local.properties" -Encoding ascii
+              Write-Host "local.properties criado com sucesso apontando para: $SdkPath"
+          } else {
+              $UserSdk = "$env:LOCALAPPDATA\Android\Sdk" -replace '\\', '/'
+              "sdk.dir=$UserSdk" | Out-File -FilePath "local.properties" -Encoding ascii
+              Write-Host "local.properties criado apontando para: $UserSdk"
+          }
+
       - name: Compilar APK Debug com Gradle (Windows)
         shell: powershell
         run: .\gradlew.bat app:assembleDebug
