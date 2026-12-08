@@ -1,6 +1,6 @@
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
-// Teste de integracao da esteira GitHub Actions CI/CD
+// Teste de integracao da esteira GitHub Actions CI/CD - Self-Hosted Runner
 // Na versao 2.7.3 fiz a trava p nao enviar pedido com produto que esta inativo
 android {
     compileSdk 36
