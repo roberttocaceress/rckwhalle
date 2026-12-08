@@ -672,6 +672,49 @@
 
                     </LinearLayout>
 
+                    <View
+                        android:id="@+id/dividerCheckinCheckout"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.2dp"
+                        android:layout_marginTop="12dp"
+                        android:background="#30999999"
+                        android:visibility="gone" />
+
+                    <!-- NOVO: Container para Check-In e Check-Out em linha única abaixo dos dados da empresa -->
+                    <LinearLayout
+                        android:id="@+id/lyCheckinCheckoutPedido"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingTop="6dp"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/txtCheckinPedido"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Check-in: --/--/---- --:--"
+                            android:textColor="@color/colorPrimary"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/txtCheckoutPedido"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="Check-out: --/--/---- --:--"
+                            android:textColor="@color/colorText"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
                     <Button
                         android:id="@+id/btnCliente"
                         android:layout_width="match_parent"

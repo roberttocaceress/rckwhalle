@@ -656,6 +656,9 @@ public class ActivityRelatorioVisitas extends AppCompatActivity {
             sb.append("\n");
 
             sb.append("🕒 Check-in: ").append(formatarDataHoraCheckin(v.getDataHoraCheckin())).append("\n");
+            if (v.getDataHoraCheckout() != null && !v.getDataHoraCheckout().trim().isEmpty()) {
+                sb.append("🏁 Check-out: ").append(formatarDataHoraCheckin(v.getDataHoraCheckout())).append("\n");
+            }
 
             if (isVenda) {
                 String numPed = v.getIdPedido() > 0 ? "#" + v.getIdPedido() : (v.getIdPedidoApp() != null ? v.getIdPedidoApp() : "-");

@@ -1791,6 +1791,8 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
         String[] opcoes = {
                 //"• RAIO-X INTELIGENTE DO CLIENTE",
                 "• INICIAR NOVO PEDIDO",
+                "• REGISTRAR CHECK-IN(Visita)", // NOVO: Opção paralela de Check-In independente de pedido
+                "• REGISTRAR NÃO VENDA (Visita)", // NOVO: Encerra o Check-in do mesmo cliente/dia gravando os motivos
                 "• CONSULTAR DADOS DO CADASTRO",
                 "• CONSULTAR HISTÓRICO FINANCEIRO",
                 "• CONSULTAR HISTÓRICO DE PEDIDOS",
@@ -1843,6 +1845,14 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                             }
                             break;
                         case 1:
+                            // NOVO: Executa o Check-In Rápido independente de pedido
+                            executarCheckInRapido(position);
+                            break;
+                        case 2:
+                            // NOVO: Encerra o Check-In ativo como Não Venda
+                            executarNaoVendaAtendimento(position);
+                            break;
+                        case 3:
                             Intent intent;
                             if (cliente.getF_cliente().equals("S")) {
                                 intent = new Intent(ActivityClienteDrawer.this, ActivityContato.class);
@@ -1855,13 +1865,13 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                             }
                             startActivity(intent);
                             break;
-                        case 2: showActivityHistoricoFinanceiro(position); break;
-                        case 3:
+                        case 4: showActivityHistoricoFinanceiro(position); break;
+                        case 5:
                             startActivity(new Intent(context, ActivitySincronia.class).putExtra("autoSincroniza", true)
                                     .putExtra("idcliente", cliente.getId_cadastro_servidor())
                                     .putExtra("pedidosenviados", "S"));
                             break;
-                        case 4: dialog.dismiss(); break;
+                        case 6: dialog.dismiss(); break;
                     }
                 })
                 .show();
@@ -2126,6 +2136,273 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
         }
 
         continuarParaPedido(idEmpresa);
+    }
+
+    // NOVO: Executa o Check-In Rápido independente de pedido (Status 'A' - Atendimento em Andamento)
+    private void executarCheckInRapido(final int position) {
+        Cliente cliente = adapter.getItem(position);
+        if (cliente == null) return;
+
+        if ("N".equalsIgnoreCase(cliente.getAtivo())) {
+            Toast.makeText(this, "Este cliente esta inativado/bloqueado!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String razao = cliente.getNome_cadastro() != null ? cliente.getNome_cadastro() : "";
+        String fantasia = cliente.getNome_fantasia() != null ? cliente.getNome_fantasia() : "";
+        String end = (cliente.getEndereco() != null ? cliente.getEndereco() : "") + ", " + 
+                     (cliente.getEndereco_numero() != null ? cliente.getEndereco_numero() : "") + " - " + 
+                     (cliente.getEndereco_bairro() != null ? cliente.getEndereco_bairro() : "") + " - " + 
+                     (cliente.getNome_municipio() != null ? cliente.getNome_municipio() : "") + "/" + 
+                     (cliente.getEndereco_uf() != null ? cliente.getEndereco_uf() : "");
+
+        int idVendedorNum = 0;
+        int idEmpresaNum = 0;
+        try {
+            if (UsuarioHelper.getUsuario() != null && UsuarioHelper.getUsuario().getId_quando_vendedor() != null) {
+                idVendedorNum = Integer.parseInt(UsuarioHelper.getUsuario().getId_quando_vendedor().trim());
+                idEmpresaNum = Integer.parseInt(UsuarioHelper.getUsuario().getIdEmpresaMultiDevice());
+            }
+        } catch (Exception ignored) {}
+
+        int idClienteNum = cliente.getId_cadastro_servidor() > 0 ? cliente.getId_cadastro_servidor() : cliente.getId_cadastro();
+
+        final int idVendedorNumFinal = idVendedorNum;
+        final int idEmpresaNumFinal = idEmpresaNum;
+        final int idClienteNumFinal = idClienteNum;
+
+        // NOVO: Verifica se já existe um Check-In em atendimento (Status 'A') ativo para este cliente na data atual
+        com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAOExistente = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+        List<com.example.rcksuporte05.rcksistemas.model.WebVisita> visitasAtivas = visitaDAOExistente.getVisitasAtivasCliente(idClienteNumFinal);
+
+        if (visitasAtivas != null && !visitasAtivas.isEmpty()) {
+            com.example.rcksuporte05.rcksistemas.model.WebVisita visitaExistente = visitasAtivas.get(0);
+            String dataHoraCheckinRaw = visitaExistente.getDataHoraCheckin();
+            String dataHoraCheckinFormatada = dataHoraCheckinRaw;
+            try {
+                SimpleDateFormat sdfSql = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+                SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm:ss", java.util.Locale.US);
+                java.util.Date d = sdfSql.parse(dataHoraCheckinRaw);
+                if (d != null) dataHoraCheckinFormatada = sdfBr.format(d);
+            } catch (Exception ignored) {}
+
+            final String dataHoraCheckinFormatadaFinal = dataHoraCheckinFormatada;
+            String msgAlerta = "Identificamos que já existe um Check-in em atendimento aberto para este cliente realizado em " + dataHoraCheckinFormatada + ".\n\nDeseja manter o atendimento atual em andamento ou iniciar um novo Check-in?";
+
+            DialogHelper.showActionDialog(
+                    context,
+                    msgAlerta,
+                    "MANTER ATENDIMENTO", R.drawable.ic_check_circle,
+                    "INICIAR NOVO CHECK-IN", R.drawable.ic_add_novo_registro,
+                    null, null,
+                    new DialogHelper.OnActionSelectedListener() {
+                        @Override
+                        public void onPositive() {
+                            // MANTER ATENDIMENTO: Mantém o Check-in ativo existente
+                            DialogHelper.showFeedbackDialog(
+                                    ActivityClienteDrawer.this,
+                                    "ATENDIMENTO ATIVO",
+                                    "O Check-in em atendimento iniciado em " + dataHoraCheckinFormatadaFinal + " para o cliente " + razao + " permanece ativo.",
+                                    true,
+                                    R.drawable.ic_check_circle,
+                                    null,
+                                    null
+                            );
+                        }
+
+                        @Override
+                        public void onNegative() {
+                            // INICIAR NOVO CHECK-IN: Abre a tela para registrar novo Check-in
+                            solicitarNovoCheckInRapido(razao, fantasia, end, idVendedorNumFinal, idEmpresaNumFinal, idClienteNumFinal);
+                        }
+
+                        @Override
+                        public void onNeutral() {
+                        }
+                    },
+                    getPopulatedClientSummaryView(cliente)
+            );
+            return;
+        }
+
+        solicitarNovoCheckInRapido(razao, fantasia, end, idVendedorNumFinal, idEmpresaNumFinal, idClienteNumFinal);
+    }
+
+    private void solicitarNovoCheckInRapido(String razao, String fantasia, String end, int idVendedorNum, int idEmpresaNum, int idClienteNum) {
+        String dataHoraAtual = db.pegaDataHoraAtual().replaceAll("[^0-9]", "");
+        String idVisitaApp = String.format("%03d", idVendedorNum) + "V0000" + String.format("%03d", idEmpresaNum) + String.format("%08d", idClienteNum) + dataHoraAtual;
+
+        final int idVendedorNumFinal = idVendedorNum;
+        final int idClienteNumFinal = idClienteNum;
+
+        DialogHelper.showCheckInClienteDialog(
+                this,
+                razao,
+                fantasia,
+                end,
+                (locationData, fotoBytes) -> {
+                    try {
+                        com.example.rcksuporte05.rcksistemas.model.WebVisita visita = new com.example.rcksuporte05.rcksistemas.model.WebVisita();
+                        visita.setIdVisitaApp(idVisitaApp);
+                        visita.setIdVendedor(idVendedorNumFinal);
+                        visita.setIdClienteServidor(idClienteNumFinal);
+                        String dataHoraAtualRaw = db.pegaDataHoraAtual();
+                        visita.setDataHoraCheckin(dataHoraAtualRaw);
+
+                        String dataHoraFormatada = dataHoraAtualRaw;
+                        try {
+                            SimpleDateFormat sdfSql = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+                            SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm:ss", java.util.Locale.US);
+                            java.util.Date d = sdfSql.parse(dataHoraAtualRaw);
+                            if (d != null) dataHoraFormatada = sdfBr.format(d);
+                        } catch (Exception ignored) {}
+
+                        if (locationData != null && locationData.hasLocation) {
+                            visita.setLatitudeCheckin(String.valueOf(locationData.latitude));
+                            visita.setLongitudeCheckin(String.valueOf(locationData.longitude));
+                            visita.setAltitudeCheckin(String.valueOf(locationData.altitude));
+                            visita.setPrecisaoCheckin(String.valueOf(locationData.accuracy));
+                        }
+
+                        if (fotoBytes != null && fotoBytes.length > 0) {
+                            visita.setFotoCheckin1(fotoBytes);
+                        }
+
+                        visita.setStatusVisita("A"); // 'A' = Atendimento em Andamento (Check-in)
+                        String versao = BuildConfig.VERSION_NAME != null ? BuildConfig.VERSION_NAME : "";
+                        if (versao.length() > 10) versao = versao.substring(0, 10);
+                        visita.setVersaoApp(versao);
+
+                        com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+                        visitaDAO.salvarVisita(visita);
+
+                        String msgFeedback = "Check-in registrado com sucesso!\n\n" +
+                                "• Cliente: " + razao + "\n" +
+                                "• Data/Hora: " + dataHoraFormatada;
+
+                        DialogHelper.showFeedbackDialog(
+                                ActivityClienteDrawer.this,
+                                "CHECK-IN REALIZADO",
+                                msgFeedback,
+                                true,
+                                R.drawable.ic_check_circle,
+                                null,
+                                null
+                        );
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                        Toast.makeText(ActivityClienteDrawer.this, "Erro ao gravar Check-In: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+    }
+
+    // NOVO: Executa o encerramento do atendimento como 'Não Venda' para Check-In ativo do mesmo cliente e dia
+    private void executarNaoVendaAtendimento(final int position) {
+        Cliente cliente = adapter.getItem(position);
+        if (cliente == null) return;
+
+        int idClienteNum = cliente.getId_cadastro_servidor() > 0 ? cliente.getId_cadastro_servidor() : cliente.getId_cadastro();
+
+        com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+        List<com.example.rcksuporte05.rcksistemas.model.WebVisita> visitasAtivas = visitaDAO.getVisitasAtivasCliente(idClienteNum);
+
+        if (visitasAtivas == null || visitasAtivas.isEmpty()) {
+            DialogHelper.showFeedbackDialog(
+                    this,
+                    "SEM ATENDIMENTO ATIVO",
+                    "Não foi localizado nenhum Check-In em atendimento aberto para este cliente na data de hoje.\n\nPara encerrar um atendimento como 'Não Venda', é necessário ter registrado um Check-In previamente.",
+                    false,
+                    R.drawable.ic_baseline_error_outline_24,
+                    null,
+                    null
+            );
+            return;
+        }
+
+        com.example.rcksuporte05.rcksistemas.model.WebVisita visitaAtiva = visitasAtivas.get(0);
+        String razao = cliente.getNome_cadastro() != null ? cliente.getNome_cadastro() : "";
+        String fantasia = cliente.getNome_fantasia() != null ? cliente.getNome_fantasia() : "";
+        String end = (cliente.getEndereco() != null ? cliente.getEndereco() : "") + ", " + 
+                     (cliente.getEndereco_numero() != null ? cliente.getEndereco_numero() : "") + " - " + 
+                     (cliente.getEndereco_bairro() != null ? cliente.getEndereco_bairro() : "") + " - " + 
+                     (cliente.getNome_municipio() != null ? cliente.getNome_municipio() : "") + "/" + 
+                     (cliente.getEndereco_uf() != null ? cliente.getEndereco_uf() : "");
+
+        String docFormatado = "";
+        if (cliente.getCpf_cnpj() != null && !cliente.getCpf_cnpj().trim().isEmpty()) {
+            if (cliente.getPessoa_f_j() != null && cliente.getPessoa_f_j().equalsIgnoreCase("F")) {
+                docFormatado = MascaraUtil.mascaraCPF(cliente.getCpf_cnpj());
+            } else {
+                docFormatado = MascaraUtil.mascaraCNPJ(cliente.getCpf_cnpj());
+            }
+        }
+
+        String dataHoraCheckinRaw = visitaAtiva.getDataHoraCheckin();
+        String dataHoraCheckinFormatada = dataHoraCheckinRaw;
+        try {
+            SimpleDateFormat sdfSql = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+            SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm:ss", java.util.Locale.US);
+            java.util.Date d = sdfSql.parse(dataHoraCheckinRaw);
+            if (d != null) dataHoraCheckinFormatada = sdfBr.format(d);
+        } catch (Exception ignored) {}
+
+        final String dataHoraCheckinFormatadaFinal = dataHoraCheckinFormatada;
+
+        DialogHelper.showRegistroNaoVendaDialog(
+                this,
+                db,
+                razao,
+                fantasia,
+                end,
+                docFormatado,
+                dataHoraCheckinFormatadaFinal,
+                (motivosSelecionados, observacao) -> {
+                    StringBuilder sbMotivos = new StringBuilder();
+                    if (motivosSelecionados != null && !motivosSelecionados.isEmpty()) {
+                        for (int i = 0; i < motivosSelecionados.size(); i++) {
+                            if (i > 0) sbMotivos.append(", ");
+                            sbMotivos.append(motivosSelecionados.get(i));
+                        }
+                    } else {
+                        sbMotivos.append("Nenhum motivo marcado");
+                    }
+
+                    String dataHoraCheckoutRaw = db.pegaDataHoraAtual();
+                    String dataHoraCheckoutFormatada = dataHoraCheckoutRaw;
+                    try {
+                        SimpleDateFormat sdfSql = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+                        SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm:ss", java.util.Locale.US);
+                        java.util.Date d = sdfSql.parse(dataHoraCheckoutRaw);
+                        if (d != null) dataHoraCheckoutFormatada = sdfBr.format(d);
+                    } catch (Exception ignored) {}
+
+                    // Encerra a visita na tabela TBL_WEB_VISITA gravando status 'N', motivos, obs e data_hora_checkout
+                    visitaDAO.encerrarVisitaNaoVenda(
+                            visitaAtiva.getIdVisitaApp(),
+                            sbMotivos.toString(),
+                            observacao,
+                            dataHoraCheckoutRaw
+                    );
+
+                    String msgFeedback = "Atendimento encerrado como 'Não Venda' com sucesso!\n\n" +
+                            "• Cliente: " + razao + "\n" +
+                            "• Check-In: " + dataHoraCheckinFormatadaFinal + "\n" +
+                            "• Encerramento: " + dataHoraCheckoutFormatada + "\n" +
+                            "• Motivo(s): " + sbMotivos.toString() +
+                            (!observacao.isEmpty() ? "\n• Obs: " + observacao : "");
+
+                    DialogHelper.showFeedbackDialog(
+                            ActivityClienteDrawer.this,
+                            "ATENDIMENTO ENCERRADO",
+                            msgFeedback,
+                            true,
+                            R.drawable.ic_check_circle,
+                            null,
+                            null
+                    );
+                }
+        );
     }
 
     /**
@@ -2419,6 +2696,10 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
             intent.putExtra("id_visita_app", idVisitaApp);
             intent.putExtra("id_analise_app", mUltimoIdAnaliseApp);
             startActivity(intent);
+            // NOVO: Se a abertura do pedido veio a partir do botão "Novo Pedido" da ActivityPrincipal, encerra a ActivityClienteDrawer para que o app retorne à tela inicial ao salvar ou finalizar o pedido
+            if (getIntent().getBooleanExtra("novo_pedido_direto", false)) {
+                finish();
+            }
             return;
         }
 
@@ -2438,6 +2719,47 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
             idClienteNum = cliente.getId_cadastro_servidor() > 0 ? cliente.getId_cadastro_servidor() : cliente.getId_cadastro();
         }
 
+        // NOVO: Verifica se já existe um Check-In Ativo (Status 'A' - Atendimento em Andamento) previamente registrado para este cliente
+        com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAOExistente = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+        List<com.example.rcksuporte05.rcksistemas.model.WebVisita> visitasAtivas = visitaDAOExistente.getVisitasAtivasCliente(idClienteNum);
+
+        if (visitasAtivas != null && !visitasAtivas.isEmpty()) {
+            // Reaproveita o Check-In/Visita em andamento (Status 'A')
+            com.example.rcksuporte05.rcksistemas.model.WebVisita visitaAtiva = visitasAtivas.get(0);
+            String idVisitaAtivaApp = visitaAtiva.getIdVisitaApp();
+
+            if (mUltimoIdAnaliseApp != null && !mUltimoIdAnaliseApp.trim().isEmpty()) {
+                com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO analiseDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO(db);
+                analiseDAO.vincularVisitaAnalise(mUltimoIdAnaliseApp, idVisitaAtivaApp);
+            }
+
+            new PedidoHelper().limparDados();
+            if (cliente != null) {
+                ClienteHelper.setCliente(cliente);
+            }
+            WebPedido wp = PedidoHelper.getWebPedido();  
+            if (wp != null) {
+                wp.setId_visita_app(idVisitaAtivaApp);
+                if (mUltimoIdAnaliseApp != null && !mUltimoIdAnaliseApp.isEmpty()) {
+                    wp.setId_analise_app(mUltimoIdAnaliseApp);
+                }
+            }
+
+            Intent intent = new Intent(ActivityClienteDrawer.this, ActivityPedidoMain.class);
+            intent.putExtra("id_empresa", idEmpresa);
+            intent.putExtra("id_visita_app", idVisitaAtivaApp);
+            intent.putExtra("id_analise_app", mUltimoIdAnaliseApp);
+            startActivity(intent);
+
+            // NOVO: Se a abertura do pedido veio a partir do botão "Novo Pedido" da ActivityPrincipal, encerra a ActivityClienteDrawer
+            if (getIntent().getBooleanExtra("novo_pedido_direto", false)) {
+                finish();
+            }
+            return;
+        }
+
+        // NOVO: Se o cliente não possui Check-In ativo previamente aberto, abre a venda diretamente sem forçar o diálogo de Check-In
+        /* ANTERIOR: Forçava o diálogo de Check-In e Intenção de Venda ao abrir um pedido
         String idVisitaApp = String.format("%03d", idVendedorNum) + "V0000" + String.format("%03d", idEmpresaNum) + String.format("%08d", idClienteNum) + dataHoraAtual;
 
         DialogHelper.showCheckInClienteDialog(
@@ -2506,6 +2828,10 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                                 intent.putExtra("id_visita_app", idVisitaApp);
                                 intent.putExtra("id_analise_app", mUltimoIdAnaliseApp);
                                 startActivity(intent);
+                                // NOVO: Se a abertura do pedido veio a partir do botão "Novo Pedido" da ActivityPrincipal, encerra a ActivityClienteDrawer para que o app retorne à tela inicial ao salvar ou finalizar o pedido
+                                if (getIntent().getBooleanExtra("novo_pedido_direto", false)) {
+                                    finish();
+                                }
                             },
                             () -> {
                                 // Opção 2: REGISTRAR NÃO VENDA
@@ -2538,7 +2864,8 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                                                 if (cliente != null) {
                                                     visita.setIdClienteServidor(cliente.getId_cadastro_servidor());
                                                 }
-                                                visita.setDataHoraCheckin(db.pegaDataHoraAtual());
+                                                String dataHoraNaoVendaRaw = db.pegaDataHoraAtual();
+                                                visita.setDataHoraCheckin(dataHoraNaoVendaRaw);
 
                                                 // GRAVA COORDENADAS GPS DO CHECK-IN
                                                 if (locationData != null && locationData.hasLocation) {
@@ -2566,8 +2893,17 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                                                 e.printStackTrace();
                                             }
 
+                                            String dataHoraNaoVendaFormatada = "";
+                                            try {
+                                                SimpleDateFormat sdfSql = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+                                                SimpleDateFormat sdfBr = new SimpleDateFormat("dd/MM/yyyy 'às' HH:mm:ss", java.util.Locale.US);
+                                                java.util.Date d = sdfSql.parse(db.pegaDataHoraAtual());
+                                                if (d != null) dataHoraNaoVendaFormatada = sdfBr.format(d);
+                                            } catch (Exception ignored) {}
+
                                             String msgFeedback = "Check-in e Não Venda registrados com sucesso!\n\n" +
                                                     "• Cliente: " + razao + "\n" +
+                                                    (!dataHoraNaoVendaFormatada.isEmpty() ? "• Data/Hora: " + dataHoraNaoVendaFormatada + "\n" : "") +
                                                     "• Motivo(s): " + sbMotivos.toString() +
                                                     (!observacao.isEmpty() ? "\n• Obs: " + observacao : "");
 
@@ -2586,6 +2922,30 @@ public class ActivityClienteDrawer extends AppCompatActivity implements Navigati
                     );
                 }
         );
+        */
+
+        // NOVO: Abre o pedido diretamente sem Check-In forçado
+        new PedidoHelper().limparDados();
+        if (cliente != null) {
+            ClienteHelper.setCliente(cliente);
+        }
+        WebPedido wp = PedidoHelper.getWebPedido();
+        if (wp != null) {
+            wp.setId_visita_app("");
+            if (mUltimoIdAnaliseApp != null && !mUltimoIdAnaliseApp.isEmpty()) {
+                wp.setId_analise_app(mUltimoIdAnaliseApp);
+            }
+        }
+        Intent intent = new Intent(ActivityClienteDrawer.this, ActivityPedidoMain.class);
+        intent.putExtra("id_empresa", idEmpresa);
+        intent.putExtra("id_visita_app", "");
+        intent.putExtra("id_analise_app", mUltimoIdAnaliseApp);
+        startActivity(intent);
+
+        // NOVO: Se a abertura do pedido veio a partir do botão "Novo Pedido" da ActivityPrincipal, encerra a ActivityClienteDrawer
+        if (getIntent().getBooleanExtra("novo_pedido_direto", false)) {
+            finish();
+        }
     }
 
     @Override

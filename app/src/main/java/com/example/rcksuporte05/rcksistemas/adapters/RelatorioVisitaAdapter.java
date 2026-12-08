@@ -60,7 +60,14 @@ public class RelatorioVisitaAdapter extends RecyclerView.Adapter<RelatorioVisita
             holder.tvNomeFantasia.setVisibility(View.GONE);
         }
 
-        holder.tvDataHora.setText("Check-in: " + formatarDataHora(visita.getDataHoraCheckin()));
+        holder.tvDataHora.setText(formatarDataHora(visita.getDataHoraCheckin()));
+
+        if (visita.getDataHoraCheckout() != null && !visita.getDataHoraCheckout().trim().isEmpty()) {
+            holder.lyCheckoutContainer.setVisibility(View.VISIBLE);
+            holder.tvDataHoraCheckout.setText(formatarDataHora(visita.getDataHoraCheckout()));
+        } else {
+            holder.lyCheckoutContainer.setVisibility(View.GONE);
+        }
 
         boolean isVenda = "V".equalsIgnoreCase(visita.getStatusVisita());
 
@@ -167,15 +174,17 @@ public class RelatorioVisitaAdapter extends RecyclerView.Adapter<RelatorioVisita
     }
 
     public static class VisitaViewHolder extends RecyclerView.ViewHolder {
-        TextView tvRazaoSocial, tvNomeFantasia, tvDataHora, tvPedidoVisita, tvValorPedidoVisita, tvMotivos, tvObservacao, tvCoordenadas;
+        TextView tvRazaoSocial, tvNomeFantasia, tvDataHora, tvDataHoraCheckout, tvPedidoVisita, tvValorPedidoVisita, tvMotivos, tvObservacao, tvCoordenadas;
         View vStatusCirculo;
-        LinearLayout lyDetalhesVenda, lyDetalhesNaoVenda;
+        LinearLayout lyDetalhesVenda, lyDetalhesNaoVenda, lyCheckoutContainer;
 
         public VisitaViewHolder(@NonNull View itemView) {
             super(itemView);
             tvRazaoSocial = itemView.findViewById(R.id.tvRazaoSocialVisita);
             tvNomeFantasia = itemView.findViewById(R.id.tvNomeFantasiaVisita);
             tvDataHora = itemView.findViewById(R.id.tvDataHoraVisita);
+            tvDataHoraCheckout = itemView.findViewById(R.id.tvDataHoraCheckoutVisita);
+            lyCheckoutContainer = itemView.findViewById(R.id.lyCheckoutContainerVisita);
             vStatusCirculo = itemView.findViewById(R.id.vStatusCirculoVisita);
             tvPedidoVisita = itemView.findViewById(R.id.tvPedidoVisita);
             tvValorPedidoVisita = itemView.findViewById(R.id.tvValorPedidoVisita);

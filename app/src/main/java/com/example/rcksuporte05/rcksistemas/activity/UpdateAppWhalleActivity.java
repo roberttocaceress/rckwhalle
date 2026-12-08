@@ -60,7 +60,9 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
     private TextView progressTitle, versionTitle;
     private Button btn_down_install_app;
     private Button btn_open_folder_down;
+    private View cardProgressDownload;
     private boolean install, downSucess;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,8 +75,29 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbar);
         progressBar = findViewById(R.id.progressBar);
         progressTitle = findViewById(R.id.progressTitle);
-        versionTitle = findViewById(R.id. versionTitle);
+        versionTitle = findViewById(R.id.versionTitle);
+        cardProgressDownload = findViewById(R.id.cardProgressDownload);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+
+        // Força a barra de status e navegação a terem a mesma cor da Toolbar
+        getWindow().setStatusBarColor(androidx.core.content.ContextCompat.getColor(this, R.color.colorPrimary));
+        getWindow().setNavigationBarColor(androidx.core.content.ContextCompat.getColor(this, R.color.colorPrimary));
+
+        // Configura para que os ícones da barra de status sejam brancos (fundo escuro)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            View decor = getWindow().getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR; // Remove flag de ícones pretos
+            decor.setSystemUiVisibility(flags);
+        }
+
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle("RCK Sistemas Especificos");
+        }
+        //setSupportActionBar(toolbar);
         StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
         StrictMode.setVmPolicy(builder.build());
         btn_down_install_app = findViewById(R.id.btn_down_install_app);
@@ -101,6 +124,8 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         toolbar.setNavigationOnClickListener(view -> onBackPressed());
         showHideProgressBar(false);
+
+        /* === CÓDIGO ANTERIOR DA VERSÃO COMENTADO CONFORME SOLICITADO ===
         try {
             PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
             versionTitle.setText("Versão atual instalada:\n" + pInfo.versionName.substring(0,7) + "\n\n" + pInfo.versionName.substring(7));
@@ -108,8 +133,20 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
             e.printStackTrace();
         } catch (NullPointerException e) {
         }
+        ================================================================ */
+
+        try {
+            PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            String vInstalada = pInfo != null && pInfo.versionName != null ? pInfo.versionName : "--";
+            String vAlvo = versaoApp != null ? versaoApp.trim() : "--";
+            versionTitle.setText("Instalada: " + vInstalada + "\nDisponível: " + vAlvo);
+        } catch (Exception e) {
+            versionTitle.setText("Versão Disponível: " + (versaoApp != null ? versaoApp.trim() : "--"));
+        }
     }
-    private void showHideProgressBar(boolean visivel) {
+
+    /* === CÓDIGO ANTERIOR DE PROGRESSBAR COMENTADO CONFORME SOLICITADO ===
+    private void showHideProgressBarOld(boolean visivel) {
         if( visivel) {
             progressBar.getIndeterminateDrawable()
                     .setColorFilter(ContextCompat.getColor(context, R.color.colorPrimary), PorterDuff.Mode.SRC_IN);
@@ -125,22 +162,56 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
         progressTitle.setVisibility( visivel ? View.VISIBLE : View.GONE);
 
     }
+    ==================================================================== */
+
+    private void showHideProgressBar(boolean visivel) {
+        if (visivel) {
+            progressBar.getIndeterminateDrawable()
+                    .setColorFilter(ContextCompat.getColor(context, R.color.colorPrimary), PorterDuff.Mode.SRC_IN);
+            btn_down_install_app.setClickable(false);
+            btn_open_folder_down.setClickable(false);
+
+            String vAlvo = versaoApp != null && !versaoApp.trim().isEmpty() ? versaoApp.trim() : "";
+            String msgDownload = "Baixando arquivo de atualização versão: " + vAlvo + "\nPor favor, aguarde a conclusão do download...";
+            progressTitle.setText(msgDownload);
+        } else {
+            btn_down_install_app.setClickable(true);
+            btn_open_folder_down.setClickable(true);
+        }
+        progressBar.setVisibility(visivel ? View.VISIBLE : View.GONE);
+        progressTitle.setVisibility(visivel ? View.VISIBLE : View.GONE);
+        if (cardProgressDownload != null) {
+            cardProgressDownload.setVisibility(visivel ? View.VISIBLE : View.GONE);
+        }
+    }
 
     private Configuracao getConfiguracao() {
         return new ConfiguracaoDAO(db).getConfiguracao("SELECT * FROM TBL_CONFIGURACAO");
     }
 
-    private void downloadInstallApk() {
+    private File getTargetApkFile() {
+        String nameFile = "rckwhalle-" + (versaoApp != null ? versaoApp.trim() : "update") + ".apk";
+        File folder = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (folder == null) {
+            folder = context.getExternalCacheDir();
+        }
+        if (folder == null) {
+            folder = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+        }
+        if (folder != null && !folder.exists()) {
+            folder.mkdirs();
+        }
+        return new File(folder, nameFile);
+    }
+
+    /* === CÓDIGO DE CRIAÇÃO ANTERIOR COMENTADO PARA ROLLBACK ===
+    private void downloadInstallApkOld() {
         String pathStorageDirectory = "";
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             pathStorageDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS).toString();
         } else {
             pathStorageDirectory =Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString();
         }
-        //String extStorageDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString();
-        //String pubStorageDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS).toString();
-        //String intStorageDirectory = Environment.getDataDirectory().getAbsolutePath();//;.;(Environment.DIRECTORY_DOWNLOADS).toString();
-        //PackageManager packageManager = context.getPackageManager();
         File folder = new File(pathStorageDirectory);
         if ( !folder.exists())
             if (!folder.mkdir())
@@ -162,14 +233,8 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
                 } catch (PackageManager.NameNotFoundException e) {
                     e.printStackTrace();
                 }
-                String path = "http://" + configuracao.getUrl_ip_1() + ":"
-                        + configuracao.getPorta_1() + "/rckwhalleAPI"
-                        + pInfo.versionName.substring(0, 5) + "/apk/rckwhalle-"
-                        + versaoApp.trim() + ".apk";
-                DownloadApkTask downloadApkTask = new DownloadApkTask("http://" + configuracao.getUrl_ip_1() + ":"
-                        + configuracao.getPorta_1() + "/rckwhalleAPI"
-                        + pInfo.versionName.substring(0, 5) + "/apk/rckwhalle-"
-                        + versaoApp.trim() + ".apk", file, install);
+                String path = "https://storage.googleapis.com/rckwhalle.appspot.com/rckwhalle-" + versaoApp.trim() + ".apk";
+                DownloadApkTask downloadApkTask = new DownloadApkTask("https://storage.googleapis.com/rckwhalle.appspot.com/rckwhalle-" + versaoApp.trim() + ".apk", file, install);
                 downloadApkTask.execute();
             } else {
                 showHideProgressBar(false);
@@ -179,7 +244,32 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
             showHideProgressBar(false);
             showMsgDialog("Falha ao criar o arquivo! " + e1.toString() + "\nTente novamente, caso o problema persista, entre em contato com o suporte técnico!", false);
         }
+    }
+    ========================================================== */
 
+    private void downloadInstallApk() {
+        File file = getTargetApkFile();
+        try {
+            if (file.exists()) {
+                file.delete();
+            }
+        } catch (Exception e1) {
+            e1.printStackTrace();
+        }
+
+        try {
+            if (file.createNewFile() || file.exists()) {
+                String downloadUrl = "https://storage.googleapis.com/rckwhalle.appspot.com/rckwhalle-" + (versaoApp != null ? versaoApp.trim() : "") + ".apk";
+                DownloadApkTask downloadApkTask = new DownloadApkTask(downloadUrl, file, install);
+                downloadApkTask.execute();
+            } else {
+                showHideProgressBar(false);
+                showMsgDialog("Falha ao criar o arquivo para download! Tente novamente ou verifique o armazenamento do dispositivo.", false);
+            }
+        } catch (IOException e1) {
+            showHideProgressBar(false);
+            showMsgDialog("Falha ao criar o arquivo! " + e1.getMessage() + "\nTente novamente, caso o problema persista, entre em contato com o suporte técnico!", false);
+        }
     }
 
     public  class DownloadApkTask extends AsyncTask<String, Void, Void> {
@@ -225,12 +315,17 @@ public class UpdateAppWhalleActivity extends AppCompatActivity {
             } catch (RuntimeException e) {
                 e.printStackTrace();
             }
+
+            /* === CÓDIGO DE BUSCA ANTERIOR COMENTADO CONFORME SOLICITADO ===
             File file ;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 file = new   File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS).toString() +"/rckwhalle-" + versaoApp.trim() + ".apk");
             } else {
                 file = new   File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString() +"/rckwhalle-" + versaoApp.trim() + ".apk");
             }
+            ================================================================ */
+
+            File file = getTargetApkFile();
             //File file = new   File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).toString() +"/rckwhalle-" + versaoApp.trim() + ".apk");
             context.getApplicationContext().getFilesDir().getAbsolutePath();
             ContextWrapper contextWrapper = new ContextWrapper(getApplicationContext());

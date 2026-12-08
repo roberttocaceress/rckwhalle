@@ -1648,10 +1648,6 @@
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\layout\\content_view_produto_image.xml"
     },
     {
-        "merged": "com.example.rcksuporte05.rcksistemas.app-debug-5:/layout_dialog_ficha_cliente_historico.xml.flat",
-        "source": "com.example.rcksuporte05.rcksistemas.app-main-7:/layout/dialog_ficha_cliente_historico.xml"
-    },
-    {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\layout-land_nav_toolbar.xml.flat",
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\layout-land\\nav_toolbar.xml"
     },
@@ -3110,6 +3106,10 @@
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-anydpi-v26_ic_download_cliente_new_round.xml.flat",
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\mipmap-anydpi-v26\\ic_download_cliente_new_round.xml"
+    },
+    {
+        "merged": "com.example.rcksuporte05.rcksistemas.app-debug-5:/layout_activity_update_app_whalle.xml.flat",
+        "source": "com.example.rcksuporte05.rcksistemas.app-main-7:/layout/activity_update_app_whalle.xml"
     },
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-hdpi_ic_ajuda_suporte_whatss.png.flat",

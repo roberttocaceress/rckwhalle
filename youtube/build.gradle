@@ -7,7 +7,7 @@ android {
     buildToolsVersion "30.0.3"
 
     defaultConfig {
-        minSdkVersion 22
+        minSdkVersion 26
         targetSdkVersion 36
         namespace "com.example.rcksuporte05.rcksistemas"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

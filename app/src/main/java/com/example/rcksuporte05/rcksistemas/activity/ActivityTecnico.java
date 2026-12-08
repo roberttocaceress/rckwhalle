@@ -1,24 +1,30 @@
 package com.example.rcksuporte05.rcksistemas.activity;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.Toast;
 
 import com.bumptech.glide.load.resource.bitmap.CenterCrop;
+import com.example.rcksuporte05.rcksistemas.BO.UsuarioBO;
 import com.example.rcksuporte05.rcksistemas.DAO.ConfiguracaoDAO;
 import com.example.rcksuporte05.rcksistemas.DAO.DBHelper;
 import com.example.rcksuporte05.rcksistemas.DAO.LoginDAO;
@@ -29,6 +35,10 @@ import com.example.rcksuporte05.rcksistemas.api.Rotas;
 import com.example.rcksuporte05.rcksistemas.model.Configuracao;
 import com.example.rcksuporte05.rcksistemas.model.TabelaRCK;
 import com.example.rcksuporte05.rcksistemas.model.Usuario;
+import com.example.rcksuporte05.rcksistemas.util.DialogHelper;
+import com.google.android.material.textfield.TextInputEditText;
+
+import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -159,12 +169,12 @@ public class ActivityTecnico extends AppCompatActivity {
 
     @OnClick(R.id.btn_tecnico_lista_usuario_app)
     public void listaUsuarioApp(){
+        final UsuarioBO usuarioBO = new UsuarioBO();
+        UsuarioHelper.setUsuario( usuarioBO.getUsuarioLogin( ActivityTecnico.this));
         if ( UsuarioHelper.getUsuario().getUsuario_tipo().equalsIgnoreCase("D") || UsuarioHelper.getUsuario().getUsuario_tipo().equalsIgnoreCase("A") ) {
             startActivity(new Intent(ActivityTecnico.this, ActivityEmpresaCliente.class).putExtra("acao", 0) ); //Lista usuarios
         } else {
-            //startActivity(new Intent(ActivityTecnico.this, ActivityEmpresaCliente.class).putExtra("acao", 0) ); //Lista usuarios
-            Toast.makeText(ActivityTecnico.this, "Usuario não tem permissão para acessar este módulo do menu!", Toast.LENGTH_LONG).show();
-            return;
+            showMsgDialog(0);
         }
     }
 
@@ -173,9 +183,40 @@ public class ActivityTecnico extends AppCompatActivity {
         if ( UsuarioHelper.getUsuario().getUsuario_tipo().equalsIgnoreCase("D") || UsuarioHelper.getUsuario().getUsuario_tipo().equalsIgnoreCase("A") ) {
             startActivity(new Intent(ActivityTecnico.this, ActivityEmpresaCliente.class).putExtra("acao", 1)); //Lista pedidos exportados pelos usuarios(ultimos 5 dias)
         } else {
-            Toast.makeText(ActivityTecnico.this, "Usuario não tem permissão para acessar este módulo do menu!", Toast.LENGTH_LONG).show();
+            showMsgDialog(1);
+            //Toast.makeText(ActivityTecnico.this, "Usuario não tem permissão para acessar este módulo do menu!", Toast.LENGTH_LONG).show();
             return;
         }
     }
+    public void showMsgDialog(int idxMenu) {
+        ViewGroup viewGroup = ((Activity) context).findViewById(R.id.rootx);
+        View dialogView = LayoutInflater.from(context.getApplicationContext()).inflate(R.layout.dialog_alert_permissao, viewGroup, true);
+        TextInputEditText edtCodigoAcesso = dialogView.findViewById(R.id.edtPwd);
+        new AlertDialog.Builder(ActivityTecnico.this)
+                .setTitle("RCK SISTEMAS ESPECIFICOS")
+                .setMessage("Informe o código de acesso para a opção selecionada!")
+                .setView(dialogView)
+                .setPositiveButton("Confirmar", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int whichButton) {
+                        if (Objects.requireNonNull(edtCodigoAcesso.getText()).toString().trim().equalsIgnoreCase("102030")) {
+                            if (idxMenu == 0)
+                               startActivity(new Intent(ActivityTecnico.this, ActivityEmpresaCliente.class).putExtra("acao", 0) ); //Lista usuarios
+                            if ( idxMenu == 1)
+                                startActivity(new Intent(ActivityTecnico.this, ActivityEmpresaCliente.class).putExtra("acao", 1)); //Lista pedidos exportados pelos usuarios(ultimos 5 dias)
+                        }else {
+                            showMsgDialog(idxMenu);
+                            DialogHelper.showSnackInfo(findViewById(android.R.id.content), "Código de acesso inválido!",  R.drawable.ic_alerta_mensagem);
+                        }
+                    }
+                })
+                .setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int whichButton) {
+                        DialogHelper.showSnackInfo(findViewById(android.R.id.content), "Ação cancelada!",  R.drawable.ic_alerta_mensagem);
+                    }
+                })
+                .show();
+        edtCodigoAcesso.requestFocus();
+    }
+
 
 }

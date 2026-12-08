@@ -23,7 +23,7 @@ public class ActivityProduto_ViewBinding implements Unbinder {
 
   private View view7f0a00fa;
 
-  private View view7f0a0445;
+  private View view7f0a044b;
 
   @UiThread
   public ActivityProduto_ViewBinding(ActivityProduto target) {
@@ -51,7 +51,7 @@ public class ActivityProduto_ViewBinding implements Unbinder {
     });
     view = Utils.findRequiredView(source, R.id.lytNovoPedido, "field 'lytNovoPedido' and method 'novoPedido'");
     target.lytNovoPedido = Utils.castView(view, R.id.lytNovoPedido, "field 'lytNovoPedido'", LinearLayout.class);
-    view7f0a0445 = view;
+    view7f0a044b = view;
     view.setOnClickListener(new DebouncingOnClickListener() {
       @Override
       public void doClick(View p0) {
@@ -79,7 +79,7 @@ public class ActivityProduto_ViewBinding implements Unbinder {
 
     view7f0a00fa.setOnClickListener(null);
     view7f0a00fa = null;
-    view7f0a0445.setOnClickListener(null);
-    view7f0a0445 = null;
+    view7f0a044b.setOnClickListener(null);
+    view7f0a044b = null;
   }
 }

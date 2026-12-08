@@ -3603,8 +3603,10 @@ id cardOpcaoPedido
 id cardPerformance
 id cardProduto
 id cardProdutoFicha
+id cardProgressDownload
 id cardRankingEquipe
 id cardStatusAnexo
+id cardVersaoInfo
 id cardView
 id cardView1
 id cardView2
@@ -3746,6 +3748,7 @@ id disablePostScroll
 id disableScroll
 id disjoint
 id divider
+id dividerCheckinCheckout
 id dividerTabelaPreco
 id dragDown
 id dragEnd
@@ -4170,6 +4173,7 @@ id labeled
 id layout
 id layoutCampanha
 id layoutMain
+id layoutMainUpdate
 id layoutVendedores
 id layout_progress
 id layout_quitado
@@ -4242,6 +4246,8 @@ id lyCategoria
 id lyCategoriaProspect
 id lyCategoriaSegmento
 id lyChamada
+id lyCheckinCheckoutPedido
+id lyCheckoutContainerVisita
 id lyCliente
 id lyCnpjCidade
 id lyCodigo
@@ -4963,6 +4969,7 @@ id tvCheckInLongitude
 id tvCheckInNomeFantasia
 id tvCheckInRazaoSocial
 id tvCoordenadasVisita
+id tvDataHoraCheckoutVisita
 id tvDataHoraVisita
 id tvDataPesquisa
 id tvDetalheProdutoExclusao
@@ -5030,6 +5037,8 @@ id tvMetaTotal
 id tvMetaTotalMensal
 id tvMetricasGiroProduto
 id tvMotivosVisita
+id tvNaoVendaCpfCnpj
+id tvNaoVendaDataHoraCheckin
 id tvNaoVendaEndereco
 id tvNaoVendaNomeFantasia
 id tvNaoVendaRazaoSocial
@@ -5085,6 +5094,7 @@ id tvResumoVendedor
 id tvSaldoVencendo
 id tvSaldoVencido
 id tvSaudacao
+id tvSaudacaoUpdate
 id tvScrollMensal
 id tvScrollRanking
 id tvScrollSemanal
@@ -5130,6 +5140,8 @@ id txtCelular1ProspectList
 id txtCep
 id txtCepCobranca
 id txtCepProspect
+id txtCheckinPedido
+id txtCheckoutPedido
 id txtChekinEndereco
 id txtChekinEnderecoProspect
 id txtClienteAguarda

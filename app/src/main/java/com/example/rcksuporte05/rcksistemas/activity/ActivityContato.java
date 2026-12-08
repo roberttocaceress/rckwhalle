@@ -215,107 +215,29 @@ public class ActivityContato extends AppCompatActivity {
 
     private void prosseguirCheckinEPedido(String idEmpresa, String idAnaliseApp) {
         Cliente cliente = ClienteHelper.getCliente();
-        getConfiguracao();
-
-        String dataHoraAtual = db.pegaDataHoraAtual().replaceAll("[^0-9]", "");
-        int idVendedorNum = 0;
-        int idEmpresaNum = 0;
-        try {
-            if (UsuarioHelper.getUsuario() != null) {
-                if (UsuarioHelper.getUsuario().getId_quando_vendedor() != null) {
-                    idVendedorNum = Integer.parseInt(UsuarioHelper.getUsuario().getId_quando_vendedor().trim());
-                }
-                idEmpresaNum = Integer.parseInt(UsuarioHelper.getUsuario().getIdEmpresaMultiDevice().trim());
-            }
-        } catch (Exception ignored) {}
-
         int idClienteNum = (cliente != null && cliente.getId_cadastro_servidor() > 0) ? cliente.getId_cadastro_servidor() : (cliente != null ? cliente.getId_cadastro() : 0);
-        String idVisitaApp = String.format("%03d", idVendedorNum) + "V0000" + String.format("%03d", idEmpresaNum) + String.format("%08d", idClienteNum) + dataHoraAtual;
 
-        final int idVendedorFinal = idVendedorNum;
-        final int idClienteFinal = idClienteNum;
+        // Verifica se já existe um Check-In em atendimento (Status 'A') ativo para este cliente na data atual
+        com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+        List<com.example.rcksuporte05.rcksistemas.model.WebVisita> visitasAtivas = visitaDAO.getVisitasAtivasCliente(idClienteNum);
 
-        // Se trabalha com Check-in ativado ("S")
-        if (configuracao != null && configuracao.getTrab_com_checkin_app() != null && configuracao.getTrab_com_checkin_app().equalsIgnoreCase("S") && cliente != null) {
-            String razao = cliente.getNome_cadastro() != null ? cliente.getNome_cadastro() : "";
-            String fantasia = cliente.getNome_fantasia() != null ? cliente.getNome_fantasia() : "";
-            String end = cliente.getEndereco() + ", " + cliente.getEndereco_numero() + " - " + cliente.getEndereco_bairro() + " - " + cliente.getNome_municipio() + "/" + cliente.getEndereco_uf();
+        String idVisitaAppFinal = "";
 
-            DialogHelper.showCheckInClienteDialog(
-                    this,
-                    razao,
-                    fantasia,
-                    end,
-                    (locationData, fotoBytes) -> {
-                        try {
-                            com.example.rcksuporte05.rcksistemas.model.WebVisita visita = new com.example.rcksuporte05.rcksistemas.model.WebVisita();
-                            visita.setIdVisitaApp(idVisitaApp);
-                            visita.setIdVendedor(idVendedorFinal);
-                            visita.setIdClienteServidor(idClienteFinal);
-                            visita.setDataHoraCheckin(db.pegaDataHoraAtual());
+        if (visitasAtivas != null && !visitasAtivas.isEmpty()) {
+            // Se já possui Check-In ativo, reutiliza o idVisitaApp existente
+            idVisitaAppFinal = visitasAtivas.get(0).getIdVisitaApp();
 
-                            if (locationData != null && locationData.hasLocation) {
-                                visita.setLatitudeCheckin(String.valueOf(locationData.latitude));
-                                visita.setLongitudeCheckin(String.valueOf(locationData.longitude));
-                                visita.setAltitudeCheckin(String.valueOf(locationData.altitude));
-                                visita.setPrecisaoCheckin(String.valueOf(locationData.accuracy));
-                            }
-
-                            if (fotoBytes != null && fotoBytes.length > 0) {
-                                visita.setFotoCheckin1(fotoBytes);
-                            }
-
-                            visita.setStatusVisita("A");
-                            visita.setVersaoApp(BuildConfig.VERSION_NAME);
-
-                            com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
-                            visitaDAO.salvarVisita(visita);
-
-                            // Vincula visita com a análise criada
-                            if (idAnaliseApp != null && !idAnaliseApp.isEmpty()) {
-                                com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO analiseDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO(db);
-                                analiseDAO.vincularVisitaAnalise(idAnaliseApp, idVisitaApp);
-                            }
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-
-                        Intent intent = new Intent(ActivityContato.this, ActivityPedidoMain.class);
-                        intent.putExtra("id_empresa", idEmpresa);
-                        intent.putExtra("id_visita_app", idVisitaApp);
-                        intent.putExtra("id_analise_app", idAnaliseApp);
-                        startActivity(intent);
-                    }
-            );
-            return;
-        }
-
-        // Se NÃO trabalha com Check-in ativado ("N"), auto-cria a visita em background e abre a ActivityPedidoMain
-        try {
-            com.example.rcksuporte05.rcksistemas.model.WebVisita visita = new com.example.rcksuporte05.rcksistemas.model.WebVisita();
-            visita.setIdVisitaApp(idVisitaApp);
-            visita.setIdVendedor(idVendedorNum);
-            visita.setIdClienteServidor(idClienteNum);
-            visita.setDataHoraCheckin(db.pegaDataHoraAtual());
-            visita.setStatusVisita("A");
-            visita.setObservacao("Check-in não executado (Parâmetro desativado)");
-            visita.setVersaoApp(BuildConfig.VERSION_NAME);
-
-            com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
-            visitaDAO.salvarVisita(visita);
-
-            // Vincula visita com a análise criada
+            // Vincula a visita existente com a análise criada
             if (idAnaliseApp != null && !idAnaliseApp.isEmpty()) {
                 com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO analiseDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebAnaliseDAO(db);
-                analiseDAO.vincularVisitaAnalise(idAnaliseApp, idVisitaApp);
+                analiseDAO.vincularVisitaAnalise(idAnaliseApp, idVisitaAppFinal);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
         }
 
+        // Abre a ActivityPedidoMain (vinculando ao Check-In ativo se existir, ou como pedido direto sem Check-In)
         Intent intent = new Intent(ActivityContato.this, ActivityPedidoMain.class);
         intent.putExtra("id_empresa", idEmpresa);
-        intent.putExtra("id_visita_app", idVisitaApp);
+        intent.putExtra("id_visita_app", idVisitaAppFinal);
         intent.putExtra("id_analise_app", idAnaliseApp);
         startActivity(intent);
     }

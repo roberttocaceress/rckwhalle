@@ -24,9 +24,9 @@ public class ActivityVisita_ViewBinding implements Unbinder {
 
   private View view7f0a0112;
 
-  private View view7f0a032e;
+  private View view7f0a0331;
 
-  private View view7f0a032f;
+  private View view7f0a0332;
 
   @UiThread
   public ActivityVisita_ViewBinding(ActivityVisita target) {
@@ -66,7 +66,7 @@ public class ActivityVisita_ViewBinding implements Unbinder {
     });
     view = Utils.findRequiredView(source, R.id.imagem1, "field 'imagem1' and method 'chamarGaleria'");
     target.imagem1 = Utils.castView(view, R.id.imagem1, "field 'imagem1'", ImageButton.class);
-    view7f0a032e = view;
+    view7f0a0331 = view;
     view.setOnClickListener(new DebouncingOnClickListener() {
       @Override
       public void doClick(View p0) {
@@ -75,7 +75,7 @@ public class ActivityVisita_ViewBinding implements Unbinder {
     });
     view = Utils.findRequiredView(source, R.id.imagem2, "field 'imagem2' and method 'chamarGaleria2'");
     target.imagem2 = Utils.castView(view, R.id.imagem2, "field 'imagem2'", ImageButton.class);
-    view7f0a032f = view;
+    view7f0a0332 = view;
     view.setOnClickListener(new DebouncingOnClickListener() {
       @Override
       public void doClick(View p0) {
@@ -108,9 +108,9 @@ public class ActivityVisita_ViewBinding implements Unbinder {
     view7f0a00c1 = null;
     view7f0a0112.setOnClickListener(null);
     view7f0a0112 = null;
-    view7f0a032e.setOnClickListener(null);
-    view7f0a032e = null;
-    view7f0a032f.setOnClickListener(null);
-    view7f0a032f = null;
+    view7f0a0331.setOnClickListener(null);
+    view7f0a0331 = null;
+    view7f0a0332.setOnClickListener(null);
+    view7f0a0332 = null;
   }
 }

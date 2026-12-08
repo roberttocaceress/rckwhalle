@@ -27,7 +27,7 @@ public class ActivityPedidoAnexo_ViewBinding implements Unbinder {
 
   private View view7f0a00e2;
 
-  private View view7f0a031c;
+  private View view7f0a031f;
 
   @UiThread
   public ActivityPedidoAnexo_ViewBinding(ActivityPedidoAnexo target) {
@@ -80,7 +80,7 @@ public class ActivityPedidoAnexo_ViewBinding implements Unbinder {
     target.recyclerView = Utils.findRequiredViewAsType(source, R.id.recyclerView, "field 'recyclerView'", RecyclerView.class);
     view = Utils.findRequiredView(source, R.id.imAnexo, "field 'imgAnexo' and method 'removerAnexoFoto'");
     target.imgAnexo = Utils.castView(view, R.id.imAnexo, "field 'imgAnexo'", ImageView.class);
-    view7f0a031c = view;
+    view7f0a031f = view;
     view.setOnClickListener(new DebouncingOnClickListener() {
       @Override
       public void doClick(View p0) {
@@ -113,7 +113,7 @@ public class ActivityPedidoAnexo_ViewBinding implements Unbinder {
     view7f0a00aa = null;
     view7f0a00e2.setOnClickListener(null);
     view7f0a00e2 = null;
-    view7f0a031c.setOnClickListener(null);
-    view7f0a031c = null;
+    view7f0a031f.setOnClickListener(null);
+    view7f0a031f = null;
   }
 }

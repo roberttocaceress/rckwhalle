@@ -89,13 +89,49 @@ public class WebVisitaDAO {
         return 0;
     }
 
+    // Vincula o ID do pedido à visita sem encerrar o atendimento (usado durante a montagem do pedido)
     public int vincularPedidoAVisita(String idVisitaApp, int idPedido, String idPedidoApp) {
         if (idVisitaApp == null || idVisitaApp.trim().isEmpty()) return 0;
         ContentValues content = new ContentValues();
         content.put("ID_PEDIDO", idPedido);
         content.put("ID_PEDIDO_APP", idPedidoApp == null ? "" : idPedidoApp);
-        content.put("STATUS_VISITA", "V"); // 'V' = Venda Efetuada
         try {
+            return db.updateDados("TBL_WEB_VISITA", content, "ID_VISITA_APP = '" + idVisitaApp + "'");
+        } catch (Exception ignored) {
+        }
+        return 0;
+    }
+
+    // Finaliza a visita com venda no salvamento final do pedido e grava o checkout se ainda não estiver registrado
+    public int finalizarVisitaComVenda(String idVisitaApp, int idPedido, String idPedidoApp) {
+        if (idVisitaApp == null || idVisitaApp.trim().isEmpty()) return 0;
+        ContentValues content = new ContentValues();
+        content.put("ID_PEDIDO", idPedido);
+        content.put("ID_PEDIDO_APP", idPedidoApp == null ? "" : idPedidoApp);
+        content.put("STATUS_VISITA", "V"); // 'V' = Venda Efetuada
+
+        try {
+            String sqlCheck = "SELECT DATA_HORA_CHECKOUT FROM TBL_WEB_VISITA WHERE ID_VISITA_APP = '" + idVisitaApp + "'";
+            Cursor cursor = db.listaDados(sqlCheck);
+            boolean checkoutJaPreenchido = false;
+            if (cursor != null) {
+                if (cursor.moveToFirst()) {
+                    int idx = cursor.getColumnIndex("DATA_HORA_CHECKOUT");
+                    if (idx != -1 && !cursor.isNull(idx)) {
+                        String dtCheckout = cursor.getString(idx);
+                        if (dtCheckout != null && !dtCheckout.trim().isEmpty()) {
+                            checkoutJaPreenchido = true;
+                        }
+                    }
+                }
+                cursor.close();
+            }
+
+            // Grava a data/hora do checkout SOMENTE se ainda NÃO tiver sido gravada
+            if (!checkoutJaPreenchido) {
+                content.put("DATA_HORA_CHECKOUT", db.pegaDataHoraAtual());
+            }
+
             return db.updateDados("TBL_WEB_VISITA", content, "ID_VISITA_APP = '" + idVisitaApp + "'");
         } catch (Exception ignored) {
         }
@@ -129,6 +165,21 @@ public class WebVisitaDAO {
         if (idVisitaApp == null || idVisitaApp.trim().isEmpty()) return 0;
         ContentValues content = new ContentValues();
         content.put("ID_CLIENTE_SERVIDOR", idNovoClienteServidor);
+        try {
+            return db.updateDados("TBL_WEB_VISITA", content, "ID_VISITA_APP = '" + idVisitaApp + "'");
+        } catch (Exception ignored) {
+        }
+        return 0;
+    }
+
+    // NOVO: Encerra um Check-In em andamento como 'Não Venda', gravando os motivos, observação e data/hora do checkout
+    public int encerrarVisitaNaoVenda(String idVisitaApp, String motivoNaoVenda, String observacao, String dataHoraCheckout) {
+        if (idVisitaApp == null || idVisitaApp.trim().isEmpty()) return 0;
+        ContentValues content = new ContentValues();
+        content.put("STATUS_VISITA", "N"); // 'N' = Não Venda / Atendimento Encerrado
+        content.put("MOTIVO_NAO_VENDA", motivoNaoVenda);
+        content.put("OBSERVACAO", observacao);
+        content.put("DATA_HORA_CHECKOUT", dataHoraCheckout);
         try {
             return db.updateDados("TBL_WEB_VISITA", content, "ID_VISITA_APP = '" + idVisitaApp + "'");
         } catch (Exception ignored) {
@@ -246,6 +297,45 @@ public class WebVisitaDAO {
         return null;
     }
 
+    public WebVisita getWebVisitaPorIdVisitaApp(String idVisitaApp) {
+        if (idVisitaApp == null || idVisitaApp.trim().isEmpty()) return null;
+        String sql = "SELECT * FROM TBL_WEB_VISITA WHERE ID_VISITA_APP = '" + idVisitaApp + "' AND EXCLUIDO = 'N'";
+        Cursor cursor = null;
+        try {
+            cursor = db.listaDados(sql);
+            if (cursor != null && cursor.moveToFirst()) {
+                return setVisita(cursor);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null && !cursor.isClosed()) {
+                cursor.close();
+            }
+        }
+        return null;
+    }
+
+    // NOVO: Busca visitas/check-ins com status 'A' (Atendimento em andamento) para o cliente informado
+    public List<WebVisita> getVisitasAtivasCliente(int idClienteServidor) {
+        List<WebVisita> lista = new ArrayList<>();
+        String sql = "SELECT * FROM TBL_WEB_VISITA WHERE STATUS_VISITA = 'A' AND EXCLUIDO = 'N' AND ID_CLIENTE_SERVIDOR = " + idClienteServidor + " ORDER BY ID_VISITA DESC";
+        Cursor cursor = null;
+        try {
+            cursor = db.listaDados(sql);
+            if (cursor != null && cursor.moveToFirst())
+                do {
+                    lista.add(setVisita(cursor));
+                } while (cursor.moveToNext());
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null && !cursor.isClosed())
+                cursor.close();
+        }
+        return lista;
+    }
+
     private WebVisita setVisita(Cursor cursor) {
         WebVisita webVisita = new WebVisita();
         try {
@@ -261,6 +351,9 @@ public class WebVisitaDAO {
             webVisita.setLongitudeCheckin(getString(cursor, "LONGITUDE_CHECKIN"));
             webVisita.setAltitudeCheckin(getString(cursor, "ALTITUDE_CHECKIN"));
             webVisita.setPrecisaoCheckin(getString(cursor, "PRECISAO_CHECKIN"));
+            webVisita.setDataHoraCheckout(getString(cursor, "DATA_HORA_CHECKOUT"));
+            webVisita.setLatitudeCheckout(getString(cursor, "LATITUDE_CHECKOUT"));
+            webVisita.setLongitudeCheckout(getString(cursor, "LONGITUDE_CHECKOUT"));
             webVisita.setStatusVisita(getString(cursor, "STATUS_VISITA"));
             webVisita.setMotivoNaoVenda(getString(cursor, "MOTIVO_NAO_VENDA"));
             webVisita.setObservacao(getString(cursor, "OBSERVACAO"));

@@ -67,6 +67,16 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvNaoVendaCpfCnpj"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:text="CPF/CNPJ"
+                        android:textColor="@color/colorText"
+                        android:textSize="10sp"
+                        android:visibility="gone" />
+
+                    <TextView
                         android:id="@+id/tvNaoVendaEndereco"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -74,6 +84,17 @@
                         android:text="Rua / Avenida, Nº 000 - Bairro - Cidade/UF"
                         android:textColor="@color/colorText"
                         android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/tvNaoVendaDataHoraCheckin"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="Check-In em: --/--/---- às --:--"
+                        android:textColor="@color/colorPrimary"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>

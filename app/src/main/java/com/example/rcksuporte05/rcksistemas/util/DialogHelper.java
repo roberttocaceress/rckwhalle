@@ -548,12 +548,14 @@ public class DialogHelper {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context, R.style.MaterialAlertDialog_Rounded);
         View headerView = LayoutInflater.from(context).inflate(R.layout.dialog_header_centralizado_positive_button, null);
         ImageView imgIcon = headerView.findViewById(R.id.dialog_icon);
-        if (iconResId != null && iconResId != 0)
-            imgIcon.setImageResource(iconResId);
-        else {
-            if (isSuccess) imgIcon.setImageResource(R.drawable.ic_baseline_check_circle_outline_24_color_primary);
-            else imgIcon.setImageResource(R.drawable.ic_baseline_error_outline_24_color_primary);
-
+        if (imgIcon != null) {
+            if (iconResId != null && iconResId != 0) {
+                imgIcon.setImageResource(iconResId);
+            } else {
+                if (isSuccess) imgIcon.setImageResource(R.drawable.ic_baseline_check_circle_outline_24_color_primary);
+                else imgIcon.setImageResource(R.drawable.ic_baseline_error_outline_24_color_primary);
+            }
+            imgIcon.setColorFilter(androidx.core.content.ContextCompat.getColor(context, R.color.colorPrimary), android.graphics.PorterDuff.Mode.SRC_IN);
         }
 
         builder.setCustomTitle(headerView);
@@ -1207,12 +1209,26 @@ public class DialogHelper {
             String nomeFantasia,
             String endereco,
             OnNaoVendaConfirmedListener listener) {
+        showRegistroNaoVendaDialog(context, db, razaoSocial, nomeFantasia, endereco, null, null, listener);
+    }
+
+    public static void showRegistroNaoVendaDialog(
+            Context context,
+            com.example.rcksuporte05.rcksistemas.DAO.DBHelper db,
+            String razaoSocial,
+            String nomeFantasia,
+            String endereco,
+            String cpfCnpj,
+            String dataHoraCheckinFormatada,
+            OnNaoVendaConfirmedListener listener) {
 
         View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_registro_nao_venda, null);
 
         TextView tvRazao = dialogView.findViewById(R.id.tvNaoVendaRazaoSocial);
         TextView tvFantasia = dialogView.findViewById(R.id.tvNaoVendaNomeFantasia);
+        TextView tvDoc = dialogView.findViewById(R.id.tvNaoVendaCpfCnpj);
         TextView tvEnd = dialogView.findViewById(R.id.tvNaoVendaEndereco);
+        TextView tvCheckin = dialogView.findViewById(R.id.tvNaoVendaDataHoraCheckin);
 
         if (tvRazao != null && razaoSocial != null && !razaoSocial.isEmpty()) {
             tvRazao.setText(razaoSocial);
@@ -1220,8 +1236,16 @@ public class DialogHelper {
         if (tvFantasia != null && nomeFantasia != null && !nomeFantasia.isEmpty()) {
             tvFantasia.setText(nomeFantasia);
         }
+        if (tvDoc != null && cpfCnpj != null && !cpfCnpj.isEmpty()) {
+            tvDoc.setText("Doc: " + cpfCnpj);
+            tvDoc.setVisibility(View.VISIBLE);
+        }
         if (tvEnd != null && endereco != null && !endereco.isEmpty()) {
             tvEnd.setText(endereco);
+        }
+        if (tvCheckin != null && dataHoraCheckinFormatada != null && !dataHoraCheckinFormatada.isEmpty()) {
+            tvCheckin.setText("Check-In: " + dataHoraCheckinFormatada);
+            tvCheckin.setVisibility(View.VISIBLE);
         }
 
         // CARREGA MOTIVOS E CRIA CHECKBOXES DINÂMICOS
@@ -1259,7 +1283,17 @@ public class DialogHelper {
 
         EditText edtObservacao = dialogView.findViewById(R.id.edtObservacaoNaoVenda);
 
+        View headerView = LayoutInflater.from(context).inflate(R.layout.dialog_header_centralizado, null);
+        if (headerView != null) {
+            ImageView imgIcon = headerView.findViewById(R.id.dialog_icon);
+            if (imgIcon != null) {
+                imgIcon.setImageResource(R.drawable.ic_check_circle);
+                imgIcon.setColorFilter(androidx.core.content.ContextCompat.getColor(context, R.color.colorPrimary), android.graphics.PorterDuff.Mode.SRC_IN);
+            }
+        }
+
         AlertDialog dialog = new AlertDialog.Builder(context)
+                .setCustomTitle(headerView)
                 .setView(dialogView)
                 .setCancelable(false)
                 .create();

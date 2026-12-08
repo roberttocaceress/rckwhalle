@@ -91,6 +91,9 @@ public class Pedido0 extends Fragment  {
     private TextView txtEmpresaPedido;
     private TextView btnAlterarEmpresa;
 
+    private TextView txtCheckinPedido, txtCheckoutPedido;
+    private View lyCheckinCheckoutPedido, dividerCheckinCheckout;
+
     private int tExtraFonte = 0;
     @BindView(R.id.btnCliente)
     Button btnCliente;
@@ -107,6 +110,11 @@ public class Pedido0 extends Fragment  {
 
         btnCliente = view.findViewById(R.id.btnCliente);
         lyFinanceiro = view.findViewById(R.id.lyFinanceiro);
+
+        txtCheckinPedido = view.findViewById(R.id.txtCheckinPedido);
+        txtCheckoutPedido = view.findViewById(R.id.txtCheckoutPedido);
+        lyCheckinCheckoutPedido = view.findViewById(R.id.lyCheckinCheckoutPedido);
+        dividerCheckinCheckout = view.findViewById(R.id.dividerCheckinCheckout);
 
         txtRazaoSocial  = view.findViewById(R.id.txtRazaoSocial);
         txtNomeFantasia = view.findViewById(R.id.txtNomeFantasia);
@@ -291,6 +299,9 @@ public class Pedido0 extends Fragment  {
             if (PedidoHelper.getWebPedido().getCadastro() != null) {
                 txtRazaoSocial.setText(PedidoHelper.getWebPedido().getCadastro().getNome_cadastro().trim());
                 txtNomeFantasia.setText(PedidoHelper.getWebPedido().getCadastro().getNome_fantasia().trim());
+
+                // NOVO: Exibe os dados de Check-In e Check-Out em uma única linha se existirem
+                carregarCheckinCheckoutPedido();
                 //Telefone
                 if (PedidoHelper.getWebPedido().getCadastro().getTelefone_principal() != null && !PedidoHelper.getWebPedido().getCadastro().getTelefone_principal().replaceAll("[^0-9]", "").trim().isEmpty() && PedidoHelper.getWebPedido().getCadastro().getTelefone_principal().replaceAll("[^0-9]", "").length() >= 8 && PedidoHelper.getWebPedido().getCadastro().getTelefone_principal().replaceAll("[^0-9]", "").length() <= 11)
                     txtTelefone.setText(formataTelefone(PedidoHelper.getWebPedido().getCadastro().getTelefone_principal()));
@@ -694,6 +705,68 @@ public class Pedido0 extends Fragment  {
         } catch (NullPointerException | CursorIndexOutOfBoundsException e) {
             e.printStackTrace();
         }
+    }
+
+    // NOVO: Carrega e exibe os dados do Check-In e Check-Out em uma única linha se existirem
+    private void carregarCheckinCheckoutPedido() {
+        if (lyCheckinCheckoutPedido == null) return;
+        try {
+            String idVisitaApp = PedidoHelper.getWebPedido().getId_visita_app();
+            String idPedidoApp = PedidoHelper.getWebPedido().getId_pedido_app();
+
+            com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO visitaDAO = new com.example.rcksuporte05.rcksistemas.DAO.WebVisitaDAO(db);
+            com.example.rcksuporte05.rcksistemas.model.WebVisita visitaPedido = null;
+
+            if (idVisitaApp != null && !idVisitaApp.trim().isEmpty()) {
+                visitaPedido = visitaDAO.getWebVisitaPorIdVisitaApp(idVisitaApp);
+            }
+            if (visitaPedido == null && idPedidoApp != null && !idPedidoApp.trim().isEmpty()) {
+                visitaPedido = visitaDAO.getWebVisita(idPedidoApp);
+            }
+
+            boolean temCheckin = false;
+            boolean temCheckout = false;
+
+            if (visitaPedido != null) {
+                if (visitaPedido.getDataHoraCheckin() != null && !visitaPedido.getDataHoraCheckin().trim().isEmpty()) {
+                    txtCheckinPedido.setText("Check-in: " + formatarDataHoraPedido(visitaPedido.getDataHoraCheckin()));
+                    txtCheckinPedido.setVisibility(View.VISIBLE);
+                    temCheckin = true;
+                } else {
+                    txtCheckinPedido.setVisibility(View.GONE);
+                }
+
+                if (visitaPedido.getDataHoraCheckout() != null && !visitaPedido.getDataHoraCheckout().trim().isEmpty()) {
+                    txtCheckoutPedido.setText("Check-out: " + formatarDataHoraPedido(visitaPedido.getDataHoraCheckout()));
+                    txtCheckoutPedido.setVisibility(View.VISIBLE);
+                    temCheckout = true;
+                } else {
+                    txtCheckoutPedido.setVisibility(View.GONE);
+                }
+            }
+
+            if (temCheckin || temCheckout) {
+                lyCheckinCheckoutPedido.setVisibility(View.VISIBLE);
+                dividerCheckinCheckout.setVisibility(View.VISIBLE);
+            } else {
+                lyCheckinCheckoutPedido.setVisibility(View.GONE);
+                dividerCheckinCheckout.setVisibility(View.GONE);
+            }
+        } catch (Exception e) {
+            if (lyCheckinCheckoutPedido != null) lyCheckinCheckoutPedido.setVisibility(View.GONE);
+            if (dividerCheckinCheckout != null) dividerCheckinCheckout.setVisibility(View.GONE);
+        }
+    }
+
+    private String formatarDataHoraPedido(String dataHoraRaw) {
+        if (dataHoraRaw == null || dataHoraRaw.trim().isEmpty()) return "";
+        try {
+            java.text.SimpleDateFormat sdfSql = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+            java.text.SimpleDateFormat sdfBr = new java.text.SimpleDateFormat("dd/MM/yy HH:mm", java.util.Locale.US);
+            java.util.Date d = sdfSql.parse(dataHoraRaw.trim());
+            if (d != null) return sdfBr.format(d);
+        } catch (Exception ignored) {}
+        return dataHoraRaw;
     }
 
 
