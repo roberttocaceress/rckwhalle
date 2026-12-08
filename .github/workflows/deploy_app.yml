@@ -108,7 +108,7 @@ jobs:
           echo "Upload concluído com sucesso!"
 
       - name: Enviar E-mail de Notificação do Deploy
-        if: always()
+        if: always() && secrets.MAIL_TO != ''
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
