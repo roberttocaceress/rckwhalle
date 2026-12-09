@@ -22,10 +22,10 @@ on:
         default: false
 
 jobs:
-  build:
-    name: Compilar APK Android (Self-Hosted Windows)
+  build-and-deploy:
+    name: Build e Deploy RCK App (Windows Runner)
     runs-on: [self-hosted, pc-windows-rckwhalle]
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Fazer checkout do código
@@ -37,16 +37,16 @@ jobs:
           $SdkPath = "C:/Users/User/AppData/Local/Android/Sdk"
           if (Test-Path "C:\Users\User\AppData\Local\Android\Sdk") {
               "sdk.dir=$SdkPath" | Out-File -FilePath "local.properties" -Encoding ascii
-              Write-Host "local.properties criado com sucesso apontando para: $SdkPath"
+              Write-Host "local.properties criado apontando para: $SdkPath"
           } else {
               $UserSdk = "$env:LOCALAPPDATA\Android\Sdk" -replace '\\', '/'
               "sdk.dir=$UserSdk" | Out-File -FilePath "local.properties" -Encoding ascii
               Write-Host "local.properties criado apontando para: $UserSdk"
           }
 
-      - name: Compilar APK Release com Gradle (Windows)
+      - name: Compilar APK Release Otimizado (Windows)
         shell: powershell
-        run: .\gradlew.bat app:assembleRelease
+        run: .\gradlew.bat app:assembleRelease --parallel --build-cache
 
       - name: Extrair versão e preparar pacotes APK
         shell: powershell
@@ -69,52 +69,31 @@ jobs:
           Write-Host "Versao do aplicativo identificada: $Version"
           Get-ChildItem -Path "apk-package"
 
-      - name: Enviar Artefatos do APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: rckwhalle-apk
-          path: apk-package/
-          retention-days: 5
-
-  deploy:
-    name: Deploy do APK para o Firebase Storage
-    needs: build
-    timeout-minutes: 10
-
-    if: >-
-      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
-      (github.event_name == 'workflow_dispatch' && inputs.executar_deploy == true)
-
-    runs-on: ubuntu-latest
-    steps:
-      - name: Baixar Artefato APK
-        uses: actions/download-artifact@v4
-        with:
-          name: rckwhalle-apk
-          path: apk-package
-
-      - name: Autenticar no Google Cloud / Firebase
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-
-      - name: Configurar Google Cloud SDK
-        uses: google-github-actions/setup-gcloud@v2
-
-      - name: Fazer Upload do APK para o Firebase Storage
+      - name: Upload Direto para o Firebase Storage
+        if: >-
+          (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.executar_deploy == true)
+        shell: powershell
         run: |
-          echo "Enviando APK para o Firebase Storage bucket gs://rckwhalle.appspot.com..."
+          Write-Host "Autenticando no Google Cloud / Firebase Storage..."
+          $KeyFile = "gcp-key.json"
+          $env:GCP_SA_KEY | Out-File -FilePath $KeyFile -Encoding utf8
           
-          # Envia o arquivo com a versão específica (ex: rckwhalle-2.7.3-I.apk)
+          gcloud auth activate-service-account --key-file=$KeyFile
+          Write-Host "Enviando APK diretamente do PC para gs://rckwhalle.appspot.com..."
           gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
+          gcloud storage items update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER
           
-          # Define o nível de acesso como público para download do app
-          gcloud storage items update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER || true
-          
-          echo "Upload concluído com sucesso!"
+          Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
+          Write-Host "Upload no Firebase concluído com sucesso!"
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
 
       - name: Enviar E-mail de Notificação do Deploy
-        if: always() && env.MAIL_TO != ''
+        if: >-
+          always() && env.MAIL_TO != '' &&
+          ((github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
+          (github.event_name == 'workflow_dispatch' && inputs.executar_deploy == true))
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_TOKEN: ${{ secrets.MAIL_TOKEN }}
