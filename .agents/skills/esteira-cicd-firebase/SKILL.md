@@ -28,18 +28,13 @@ description: Cria a esteira do GitHub Actions de alta velocidade em Self-Hosted 
 2. **Compilação de Release Assinada**:
    Executa `.\gradlew.bat app:assembleRelease --parallel --build-cache` utilizando a chave de assinatura configurada (`signingConfigs.release`).
 
-3. **Upload Direto no Firebase Storage sem Erro de BOM**:
-   Autentica a chave da conta de serviço salvando o arquivo JSON em UTF-8 puro (sem marcas d'água BOM que quebram o parser do `gcloud`). Utiliza o escopo `allUsers` (com `U` maiúsculo) e `try/catch` para garantir resiliência caso a regra do bucket já seja pública por padrão:
+3. **Upload Direto no Firebase Storage**:
+   Autentica a chave da conta de serviço salvando o arquivo JSON em UTF-8 puro (sem marcas d'água BOM que quebram o parser do `gcloud`). O upload com `gcloud storage cp` envia os APKs diretamente para o bucket público do Firebase Storage (`gs://rckwhalle.appspot.com/`):
    ```powershell
    $KeyFile = "gcp-key.json"
    [System.IO.File]::WriteAllText($KeyFile, $env:GCP_SA_KEY, (New-Object System.Text.UTF8Encoding($false)))
    gcloud auth activate-service-account --key-file=$KeyFile
    gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
-   try {
-       gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=allUsers,role=READER
-   } catch {
-       Write-Host "Nota de permissao ACL: Acesso publico mantido conforme regra do bucket."
-   }
    Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
    ```
 

@@ -93,11 +93,6 @@ jobs:
           gcloud auth activate-service-account --key-file=$KeyFile
           Write-Host "Enviando APK diretamente do PC para gs://rckwhalle.appspot.com..."
           gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
-          try {
-              gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=allUsers,role=READER
-          } catch {
-              Write-Host "Nota de permissao ACL: Acesso publico mantido conforme regra do bucket."
-          }
           
           Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
           Write-Host "Upload no Firebase concluído com sucesso!"
