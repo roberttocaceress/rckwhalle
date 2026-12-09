@@ -108,17 +108,21 @@ jobs:
           echo "Upload concluído com sucesso!"
 
       - name: Enviar E-mail de Notificação do Deploy
-        if: always() && secrets.MAIL_TO != ''
+        if: always() && env.MAIL_TO != ''
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_TOKEN: ${{ secrets.MAIL_TOKEN }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
           server_port: 587
           secure: false
-          username: ${{ secrets.MAIL_USER }}
-          password: ${{ secrets.MAIL_TOKEN }}
+          username: ${{ env.MAIL_USER }}
+          password: ${{ env.MAIL_TOKEN }}
           subject: "[DEPLOY APP ${{ job.status == 'success' && 'SUCESSO' || 'FALHOU' }}] rckwhalle App"
-          to: ${{ secrets.MAIL_TO }}
-          from: "RCK Deploy App <${{ secrets.MAIL_USER }}>"
+          to: ${{ env.MAIL_TO }}
+          from: "RCK Deploy App <${{ env.MAIL_USER }}>"
           body: |
             Resultado do Deploy do App Android: ${{ job.status }}
             Aplicação: rckwhalle App
