@@ -44,9 +44,9 @@ jobs:
               Write-Host "local.properties criado apontando para: $UserSdk"
           }
 
-      - name: Compilar APK Release com Gradle (Windows)
+      - name: Compilar APK Debug com Gradle (Windows)
         shell: powershell
-        run: .\gradlew.bat app:assembleRelease
+        run: .\gradlew.bat app:assembleDebug
 
       - name: Extrair versão e preparar pacotes APK
         shell: powershell
@@ -58,14 +58,8 @@ jobs:
               $Version = "update"
           }
           New-Item -ItemType Directory -Force -Path "apk-package"
-          
-          $ApkSource = "app/build/outputs/apk/release/app-release.apk"
-          if (-not (Test-Path $ApkSource)) {
-              $ApkSource = "app/build/outputs/apk/debug/app-debug.apk"
-          }
-          
-          Copy-Item -Path $ApkSource -Destination "apk-package/rckwhalle-$Version.apk" -Force
-          Copy-Item -Path $ApkSource -Destination "apk-package/rckwhalle.apk" -Force
+          Copy-Item -Path "app/build/outputs/apk/debug/app-debug.apk" -Destination "apk-package/rckwhalle-$Version.apk" -Force
+          Copy-Item -Path "app/build/outputs/apk/debug/app-debug.apk" -Destination "apk-package/rckwhalle.apk" -Force
           Write-Host "Versao do aplicativo identificada: $Version"
           Get-ChildItem -Path "apk-package"
 
