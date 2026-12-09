@@ -103,6 +103,7 @@ jobs:
           server_address: smtp.gmail.com
           server_port: 587
           secure: false
+          ignore_cert: true
           username: ${{ env.MAIL_USER }}
           password: ${{ env.MAIL_TOKEN }}
           subject: "[DEPLOY APP ${{ job.status == 'success' && 'SUCESSO' || 'FALHOU' }}] rckwhalle App"
