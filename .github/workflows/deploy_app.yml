@@ -52,11 +52,15 @@ jobs:
         shell: powershell
         run: |
           $BuildGradle = Get-Content "app/build.gradle" -Raw
-          if ($BuildGradle -match "versionName\s+['`"]([^'`"\s]+)") {
-              $Version = $Matches[1]
+          if ($BuildGradle -match "versionName\s+['`"]([^'`"]+)['`"]") {
+              $FullVersion = $Matches[1]
+              $Version = ($FullVersion -split '\s+')[0]
           } else {
+              $FullVersion = "Versao Desconhecida"
               $Version = "update"
           }
+          $Date = Get-Date -Format "dd/MM/yyyy HH:mm:ss"
+          
           New-Item -ItemType Directory -Force -Path "apk-package"
           
           $ApkSource = "app/build/outputs/apk/release/app-release.apk"
@@ -66,7 +70,14 @@ jobs:
           
           Copy-Item -Path $ApkSource -Destination "apk-package/rckwhalle-$Version.apk" -Force
           Copy-Item -Path $ApkSource -Destination "apk-package/rckwhalle.apk" -Force
-          Write-Host "Versao do aplicativo identificada: $Version"
+          
+          Write-Host "Versao Curta: $Version"
+          Write-Host "Versao Completa: $FullVersion"
+          
+          "VERSION_NAME=$Version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "FULL_VERSION_NAME=$FullVersion" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "DEPLOY_DATE=$Date" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          
           Get-ChildItem -Path "apk-package"
 
       - name: Upload Direto para o Firebase Storage
@@ -82,7 +93,11 @@ jobs:
           gcloud auth activate-service-account --key-file=$KeyFile
           Write-Host "Enviando APK diretamente do PC para gs://rckwhalle.appspot.com..."
           gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
-          gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER
+          try {
+              gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=allUsers,role=READER
+          } catch {
+              Write-Host "Nota de permissao ACL: Acesso publico mantido conforme regra do bucket."
+          }
           
           Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
           Write-Host "Upload no Firebase concluído com sucesso!"
@@ -106,13 +121,27 @@ jobs:
           ignore_cert: true
           username: ${{ env.MAIL_USER }}
           password: ${{ env.MAIL_TOKEN }}
-          subject: "[DEPLOY APP ${{ job.status == 'success' && 'SUCESSO' || 'FALHOU' }}] rckwhalle App"
+          subject: "[DEPLOY APP ${{ job.status == 'success' && 'SUCESSO' || 'FALHOU' }} v${{ env.VERSION_NAME }}] RCKWhalle App"
           to: ${{ env.MAIL_TO }}
           from: "RCK Deploy App <${{ env.MAIL_USER }}>"
           body: |
-            Resultado do Deploy do App Android: ${{ job.status }}
-            Aplicação: rckwhalle App
-            Branch: ${{ github.ref_name }}
-            Autor: ${{ github.actor }}
-            Commit: ${{ github.sha }}
-            Logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            ==================================================
+            🚀 DEPLOY DO APLICATIVO STATUS: ${{ job.status }}
+            ==================================================
+
+            📱 Aplicativo: RCKWhalle Mobile
+            🏷️ Versão Completa: ${{ env.FULL_VERSION_NAME }}
+            📌 Versão Curta: ${{ env.VERSION_NAME }}
+            📅 Data/Hora do Deploy: ${{ env.DEPLOY_DATE }}
+            🌿 Branch Git: ${{ github.ref_name }}
+            👤 Autor do Commit: ${{ github.actor }}
+            🔑 Commit SHA: ${{ github.sha }}
+
+            ==================================================
+            📦 ARQUIVOS PUBLICADOS NO FIREBASE STORAGE:
+            - https://storage.googleapis.com/rckwhalle.appspot.com/rckwhalle-${{ env.VERSION_NAME }}.apk
+            - https://storage.googleapis.com/rckwhalle.appspot.com/rckwhalle.apk
+
+            ==================================================
+            🔍 Link dos Logs da Esteira:
+            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

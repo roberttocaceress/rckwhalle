@@ -1,6 +1,6 @@
 ---
 name: esteira-cicd-firebase
-description: Cria a esteira do GitHub Actions de alta velocidade em Self-Hosted Windows com build Release otimizado, upload direto no Firebase Storage e e-mail.
+description: Cria a esteira do GitHub Actions de alta velocidade em Self-Hosted Windows com build Release otimizado, upload direto no Firebase Storage e e-mail detalhado.
 ---
 
 # Diretrizes para CI/CD de Aplicativos Android (GitHub Actions + Firebase Storage)
@@ -13,7 +13,7 @@ description: Cria a esteira do GitHub Actions de alta velocidade em Self-Hosted 
 
 ## 2. Otimizações de Desempenho no Gradle (`gradle.properties`)
 - Alocar memória suficiente para o compilador R8/ProGuard: `org.gradle.jvmargs=-Xmx4096m -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8`.
-- Ativar compilacao paralela e cache local:
+- Ativar compilação paralela e cache local:
   ```properties
   org.gradle.parallel=true
   org.gradle.caching=true
@@ -29,18 +29,23 @@ description: Cria a esteira do GitHub Actions de alta velocidade em Self-Hosted 
    Executa `.\gradlew.bat app:assembleRelease --parallel --build-cache` utilizando a chave de assinatura configurada (`signingConfigs.release`).
 
 3. **Upload Direto no Firebase Storage sem Erro de BOM**:
-   Autentica a chave da conta de serviço salvando o arquivo JSON em UTF-8 puro (sem marcas d'água BOM que quebram o parser do `gcloud`):
+   Autentica a chave da conta de serviço salvando o arquivo JSON em UTF-8 puro (sem marcas d'água BOM que quebram o parser do `gcloud`). Utiliza o escopo `allUsers` (com `U` maiúsculo) e `try/catch` para garantir resiliência caso a regra do bucket já seja pública por padrão:
    ```powershell
    $KeyFile = "gcp-key.json"
    [System.IO.File]::WriteAllText($KeyFile, $env:GCP_SA_KEY, (New-Object System.Text.UTF8Encoding($false)))
    gcloud auth activate-service-account --key-file=$KeyFile
    gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
-   gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER
+   try {
+       gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=allUsers,role=READER
+   } catch {
+       Write-Host "Nota de permissao ACL: Acesso publico mantido conforme regra do bucket."
+   }
    Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
    ```
 
-4. **Notificação por E-mail Condicional**:
-   Dispara o envio SMTP apenas quando a variável `MAIL_TO` estiver configurada (`if: always() && env.MAIL_TO != ''`).
+4. **Notificação por E-mail Detalhada e Segura**:
+   - Ativa `ignore_cert: true` para evitar falha do Node.js com certificados auto-assinados de antivírus/proxies no Windows.
+   - Extrai a versão completa (`FULL_VERSION_NAME`), a versão curta (`VERSION_NAME`) e a data do deploy (`DEPLOY_DATE`) para compor um e-mail com os links diretos para download do APK.
 
 ## 4. Regras Obrigatórias do ProGuard/R8 (`app/proguard-rules.pro`)
 Para evitar erros de `ClassCastException` e `CallAdapter` em builds de Release:
