@@ -1,19 +1,46 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in C:\Users\RCKSUPORTE05\AppData\Local\Android\Sdk/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# ProGuard / R8 Rules for RCKSISTEMAS-APP
 
-# Add any project specific keep options here:
+# 1. Ignorar avisos de bibliotecas utilitarias que possuem referencias opcionais
+-dontwarn com.ibm.icu.text.Normalizer$Mode
+-dontwarn com.ibm.icu.text.Normalizer
+-dontwarn java.awt.Color
+-dontwarn org.conscrypt.Conscrypt
+-dontwarn org.conscrypt.OpenSSLProvider
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
--dontwarn com.ibm.icu.text.Normalizer$Mode -dontwarn com.ibm.icu.text.Normalizer -dontwarn java.awt.Color -dontwarn org.conscrypt.Conscrypt -dontwarn org.conscrypt.OpenSSLProvider
--keepattributes Annotation,Signature,InnerClasses -keepclassmembers class * { @com.google.gson.annotations.SerializedName <fields>; } -keep class com.example.rcksuporte05.rcksistemas.model.** { *; }
+# 2. Preservar atributos de Generics, Signatures e Annotations (Essencial para o Retrofit e Gson)
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+
+# 3. Preservar modelos POJO para desserializacao do Gson
+-keep class com.example.rcksuporte05.rcksistemas.model.** { *; }
+-keepclassmembers class com.example.rcksuporte05.rcksistemas.model.** { *; }
+
+# 4. Preservar classes e anotacoes do Gson
+-keep class com.google.gson.** { *; }
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# 5. Preservar interfaces do Retrofit e rotas da API
+-keep class com.example.rcksuporte05.rcksistemas.api.** { *; }
+-keepclassmembers class com.example.rcksuporte05.rcksistemas.api.** { *; }
+
+# 6. Preservar o nucleo do Retrofit 2, OkHttp e Okio (Evita o erro de CallAdapter)
+-keep class retrofit2.** { *; }
+-keepclasseswithmembers class * {
+    @retrofit2.http.* <methods>;
+}
+-dontwarn retrofit2.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+
+# 7. Preservar ButterKnife / ViewBinding se util
+-keep class com.jakewharton.butterknife.** { *; }
+-dontwarn com.jakewharton.butterknife.internal.**
+-keep class **_ViewBinding { *; }
+-keepclasseswithmembernames class * {
+    @com.jakewharton.butterknife.* <fields>;
+}
+-keepclasseswithmembernames class * {
+    @com.jakewharton.butterknife.* <methods>;
+}

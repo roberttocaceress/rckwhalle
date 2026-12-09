@@ -136,16 +136,16 @@
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\anim\\zoom_out_default.xml"
     },
     {
-        "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\layout_spinner.xml.flat",
-        "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\layout\\spinner.xml"
+        "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\drawable_ic_produto_promocao.xml.flat",
+        "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\drawable\\ic_produto_promocao.xml"
     },
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\drawable-mdpi_ic_upload_cliente_2025.png.flat",
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\drawable-mdpi\\ic_upload_cliente_2025.png"
     },
     {
-        "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\drawable_ic_produto_promocao.xml.flat",
-        "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\drawable\\ic_produto_promocao.xml"
+        "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\layout_spinner.xml.flat",
+        "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\layout\\spinner.xml"
     },
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-xxhdpi_ic_rck_logo_dialog_progressbar_2025.png.flat",
@@ -2444,6 +2444,10 @@
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\mipmap-anydpi-v26\\ic_launcher_djh_new.xml"
     },
     {
+        "merged": "com.example.rcksuporte05.rcksistemas.app-debug-5:/layout_produto_pedido_lista_2025_old.xml.flat",
+        "source": "com.example.rcksuporte05.rcksistemas.app-main-7:/layout/produto_pedido_lista_2025_old.xml"
+    },
+    {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-mdpi_ic_promocoes_foreground.png.flat",
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\mipmap-mdpi\\ic_promocoes_foreground.png"
     },
@@ -3106,10 +3110,6 @@
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-anydpi-v26_ic_download_cliente_new_round.xml.flat",
         "source": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-main-7:\\mipmap-anydpi-v26\\ic_download_cliente_new_round.xml"
-    },
-    {
-        "merged": "com.example.rcksuporte05.rcksistemas.app-debug-5:/layout_activity_update_app_whalle.xml.flat",
-        "source": "com.example.rcksuporte05.rcksistemas.app-main-7:/layout/activity_update_app_whalle.xml"
     },
     {
         "merged": "C:\\Users\\User\\.gradle\\daemon\\8.13\\com.example.rcksuporte05.rcksistemas.app-debug-5:\\mipmap-hdpi_ic_ajuda_suporte_whatss.png.flat",

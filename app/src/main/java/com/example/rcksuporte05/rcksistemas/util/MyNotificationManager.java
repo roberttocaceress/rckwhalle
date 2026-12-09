@@ -52,11 +52,8 @@ public class MyNotificationManager {
                 resultIntent.putExtra("subTitle", subTitle);
                 resultIntent.putExtra("body", body);
 
-                //Intent resultIntent = new Intent();
-                //PendingIntent pendingIntent = PendingIntent.getActivity(mCtx, 0, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-                PendingIntent pendingIntent = PendingIntent.getActivity(mCtx, 0, resultIntent, PendingIntent.FLAG_ONE_SHOT);
-                //PendingIntent pendingIntent = PendingIntent.getActivity(mCtx, 0, resultIntent, PendingIntent.FLAG_UPDATE_CURRENT
-                //                | PendingIntent.FLAG_ONE_SHOT);
+                int flags = PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE;
+                PendingIntent pendingIntent = PendingIntent.getActivity(mCtx, 0, resultIntent, flags);
 
 
 
