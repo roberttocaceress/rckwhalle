@@ -77,12 +77,12 @@ jobs:
         run: |
           Write-Host "Autenticando no Google Cloud / Firebase Storage..."
           $KeyFile = "gcp-key.json"
-          $env:GCP_SA_KEY | Out-File -FilePath $KeyFile -Encoding utf8
+          [System.IO.File]::WriteAllText($KeyFile, $env:GCP_SA_KEY, (New-Object System.Text.UTF8Encoding($false)))
           
           gcloud auth activate-service-account --key-file=$KeyFile
           Write-Host "Enviando APK diretamente do PC para gs://rckwhalle.appspot.com..."
           gcloud storage cp apk-package/rckwhalle-*.apk gs://rckwhalle.appspot.com/
-          gcloud storage items update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER
+          gcloud storage objects update gs://rckwhalle.appspot.com/rckwhalle-*.apk --add-acl-grant=entity=AllUsers,role=READER
           
           Remove-Item -Path $KeyFile -Force -ErrorAction SilentlyContinue
           Write-Host "Upload no Firebase concluído com sucesso!"
