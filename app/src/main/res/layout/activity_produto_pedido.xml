@@ -280,7 +280,7 @@
                 android:id="@+id/txtValorUnitario"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/lytProduto"
+                android:layout_alignParentTop="true"
                 android:layout_alignEnd="@+id/edtTabelaPreco"
                 android:layout_alignRight="@+id/edtTabelaPreco"
                 android:text="VALOR UNITARIO R$"
