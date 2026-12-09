@@ -1,0 +1,280 @@
+-keep class androidx.biometric.DeviceCredentialHandlerActivity { <init>(); }
+-keep class androidx.core.app.CoreComponentFactory { <init>(); }
+-keep class androidx.core.content.FileProvider { <init>(); }
+-keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
+-keep class androidx.startup.InitializationProvider { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAcessibilidade { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAjuda { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAlerta { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAnaliseCredito { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAnalisePedido { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityAnexoCadastro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityBIHub { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityBairro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityBiometriaCadastro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCampanha { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCampanhaDetalhe { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCampanhaItem { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCliente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityClienteDrawer { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCnpjCodigoAtivacao { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCobranca { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCobrancaContato { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCobrancaRecebimento { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityConfiguracao { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityContato { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityContatoVendedor { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityCpfCnpjCliente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltroCobranca { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltroFinanceiro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDialogCliente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDialogEstoqueSaldo { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDialogPedido { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDialogProduto { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityDialogSincronia { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityEmpresaCliente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityEstado { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityEstoqueSaldo { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityExpansaoCarteira { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityExportaImagem { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFinanca { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroCobranca { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroDetalhe { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroResumo { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityFoto { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityGraficoFaturamento { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityGraficoFaturamentoCarrosel { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityGrupoGraficoFaturamento { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoFinanceiro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoFinanceiroTKS { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoVisitaProspect { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityInfoApp { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityItemLinhaProduto { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityMetaIndicador { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityMunicipio { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityNotaFiscal { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityNotificacao { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityNovidade { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityNovidadeVideo { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPainelFinanceiro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoEquipe { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoFaturamento { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoMetas { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityParticipacaoFaturamento { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoAnexo { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoEnviado { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoExportado { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoItensExportado { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoMain { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoPendente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPreferencia { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipalOld { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProduto { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoDrawer { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoImagem { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoImagemZoom { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoPedido { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProspectCadastro { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProspectEnviado { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProspectPendente { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityProspectValida { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityRecuperaSenha { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityRelatorioVisitas { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivitySemCobranca { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivitySincronia { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivitySobre { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivitySobreApp { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivitySplash { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityTabelaAnalise { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityTabelasApp { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityTecnico { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityUsuario { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityVideoAula { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.ActivityVisita { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.CadastroClienteMain { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.CalendarioActivity { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.LocationActivity { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.MainActivity { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity.UpdateAppWhalleActivity { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity_.ActivityLogin_ { <init>(); }
+-keep class com.example.rcksuporte05.rcksistemas.activity_.ActivityPedidoMain_ { <init>(); }
+-keep class com.google.android.datatransport.runtime.backends.TransportBackendDiscovery { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
+-keep class com.google.android.gms.auth.api.signin.RevocationBoundService { <init>(); }
+-keep class com.google.android.gms.auth.api.signin.internal.SignInHubActivity { <init>(); }
+-keep class com.google.android.gms.common.api.GoogleApiActivity { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementJobService { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementReceiver { <init>(); }
+-keep class com.google.android.gms.measurement.AppMeasurementService { <init>(); }
+-keep class com.google.firebase.components.ComponentDiscoveryService { <init>(); }
+-keep class com.google.firebase.iid.FirebaseInstanceIdReceiver { <init>(); }
+-keep class com.google.firebase.messaging.FirebaseMessagingService { <init>(); }
+-keep class com.google.firebase.provider.FirebaseInitProvider { <init>(); }
+-keep class android.support.design.widget.AppBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.support.design.widget.CoordinatorLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.support.design.widget.FloatingActionButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.support.design.widget.NavigationView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.support.v7.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.support.v7.widget.SearchView { <init>(android.content.Context); }
+
+-keep class android.support.v7.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ActionMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ExpandedMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ListMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarOverlayLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActivityChooserView$InnerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.AlertDialogLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ButtonBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.DialogTitle { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SearchView { <init>(android.content.Context); }
+
+-keep class androidx.appcompat.widget.SearchView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SearchView$SearchAutoComplete { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ViewStubCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.cardview.widget.CardView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.widget.Barrier { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.widget.ConstraintLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.widget.Guideline { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.constraintlayout.widgetConstraintLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.coordinatorlayout.widget.CoordinatorLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.view.ViewPager { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.DrawerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.SwipeRefreshLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.drawerlayout.widget.DrawerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.mediarouter.app.MediaRouteExpandCollapseButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.mediarouter.app.MediaRouteVolumeSlider { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.mediarouter.app.OverlayListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.recyclerview.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.swiperefreshlayout.widget.SwipeRefreshLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.viewpager.widget.ViewPager { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.viewpager2.widget.ViewPager2 { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.example.rcksuporte05.rcksistemas.util.SlidingTabLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.facebook.shimmer.ShimmerFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.github.chrisbanes.photoview.PhotoView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.github.mikephil.charting.charts.BarChart { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.github.mikephil.charting.charts.HorizontalBarChart { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.github.mikephil.charting.charts.PieChart { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.appbar.AppBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.appbar.CollapsingToolbarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.appbar.MaterialToolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.bottomnavigation.BottomNavigationView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.button.MaterialButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.button.MaterialButtonToggleGroup { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.card.MaterialCardView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.chip.Chip { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.chip.ChipGroup { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.datepicker.MaterialCalendarGridView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.floatingactionbutton.FloatingActionButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.BaselineLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.CheckableImageButton { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.NavigationMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.internal.NavigationMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.navigation.NavigationView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.snackbar.Snackbar$SnackbarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.snackbar.SnackbarContentLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.tabs.TabLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.textfield.TextInputEditText { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.textfield.TextInputLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.textview.MaterialTextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ChipTextInputComboView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ClockFaceView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.ClockHandView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.material.timepicker.TimePickerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.google.android.youtube.player.YouTubePlayerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class de.hdodenhof.circleimageview.CircleImageView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class me.relex.circleindicator.CircleIndicator { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class me.relex.circleindicator.CircleIndicator3 { <init>(android.content.Context, android.util.AttributeSet); }
+

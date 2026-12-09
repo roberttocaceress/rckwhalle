@@ -1,0 +1,1328 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.rcksuporte05.rcksistemas"
+4    android:versionCode="2"
+5    android:versionName="2.7.3-H 0 DB V28 04/11/2026 PM DESENVOLVIDO POR RCK SISTEMAS ESPECIFICOS" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+11-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:6:5-76
+11-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:6:22-73
+12    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+12-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:7:5-77
+12-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:7:22-74
+13
+14    <uses-feature
+14-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:9:5-11:36
+15        android:name="android.hardware.camera"
+15-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:10:9-47
+16        android:required="false" />
+16-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:11:9-33
+17    <uses-feature
+17-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:12:5-14:36
+18        android:name="android.hardware.telephony"
+18-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:13:9-50
+19        android:required="false" />
+19-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:14:9-33
+20
+21    <meta-data
+21-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:16:5-18:51
+22        android:name="com.google.android.geo.API_KEY"
+22-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:17:9-54
+23        android:value="@string/google_maps_key" />
+23-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:18:9-48
+24
+25    <queries>
+25-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:20:5-23:15
+26        <package android:name="com.whatsapp" />
+26-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:21:9-48
+26-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:21:18-45
+27        <package android:name="com.whatsapp.w4b" />
+27-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:22:9-52
+27-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:22:18-49
+28    </queries>
+29
+30    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+30-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:25:5-79
+30-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:25:22-76
+31    <uses-permission android:name="android.permission.INTERNET" />
+31-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:26:5-67
+31-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:26:22-64
+32    <uses-permission android:name="android.permission.CALL_PHONE" />
+32-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:27:5-69
+32-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:27:22-66
+33    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+33-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:28:5-75
+33-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:28:22-72
+34    <uses-permission android:name="android.permission.VIBRATE" />
+34-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:29:5-66
+34-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:29:22-63
+35    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+35-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:30:5-79
+35-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:30:22-76
+36    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+36-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:31:5-81
+36-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:31:22-78
+37    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+37-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:32:5-81
+37-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:32:22-78
+38    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+38-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:33:5-80
+38-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:33:22-77
+39    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+39-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:34:5-72
+39-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:34:22-69
+40    <uses-permission android:name="android.permission.CAMERA" />
+40-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:35:5-65
+40-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:35:22-62
+41    <uses-permission android:name="android.permission.READ_CONTACTS" />
+41-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:36:5-72
+41-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:36:22-69
+42    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+42-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:37:5-39:47
+42-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:38:9-67
+43    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
+43-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:40:5-88
+43-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:40:22-85
+44    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+44-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:41:5-43:40
+44-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:42:9-66
+45    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+45-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:25:5-74
+45-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:25:22-71
+46    <uses-permission android:name="android.permission.WAKE_LOCK" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+46-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:24:5-68
+46-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:24:22-65
+47    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+47-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:26:5-82
+47-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:26:22-79
+48    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+48-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:26:5-110
+48-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:26:22-107
+49    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+49-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:25:5-79
+49-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:25:22-76
+50    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+50-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:26:5-88
+50-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:26:22-85
+51    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+51-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:27:5-82
+51-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:27:22-79
+52
+53    <permission
+53-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
+54        android:name="com.example.rcksuporte05.rcksistemas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+54-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
+55        android:protectionLevel="signature" />
+55-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
+56
+57    <uses-permission android:name="com.example.rcksuporte05.rcksistemas.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+57-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
+57-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
+58
+59    <application
+59-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:45:5-502:19
+60        android:allowBackup="true"
+60-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:46:9-35
+61        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+61-->[androidx.core:core:1.18.0] C:\Users\User\.gradle\caches\8.13\transforms\d83e869eaced68e9b3bbb2eba83e19de\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
+62        android:extractNativeLibs="false"
+63        android:hardwareAccelerated="false"
+63-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:47:9-44
+64        android:icon="@mipmap/ic_launcher_rck_round"
+64-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:48:9-53
+65        android:label="@string/app_name"
+65-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:49:9-41
+66        android:largeHeap="true"
+66-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:50:9-33
+67        android:requestLegacyExternalStorage="true"
+67-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:51:9-52
+68        android:supportsRtl="true"
+68-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:52:9-35
+69        android:theme="@style/Theme.MeuTema"
+69-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:53:9-45
+70        android:usesCleartextTraffic="true" >
+70-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:54:9-44
+71        <activity
+71-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:55:9-59:81
+72            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityBIHub"
+72-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:56:13-51
+73            android:exported="false"
+73-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:57:13-37
+74            android:screenOrientation="portrait"
+74-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:58:13-49
+75            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar" />
+75-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:59:13-78
+76        <activity
+76-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:60:9-63:50
+77            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityMetaIndicador"
+77-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:61:13-59
+78            android:exported="false"
+78-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:62:13-37
+79            android:hardwareAccelerated="true" />
+79-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:63:13-47
+80        <activity
+80-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:64:9-66:40
+81            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityGraficoFaturamentoCarrosel"
+81-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:65:13-72
+82            android:exported="false" />
+82-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:66:13-37
+83        <activity
+83-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:67:9-71:50
+84            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoFaturamento"
+84-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:68:13-70
+85            android:exported="false"
+85-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:69:13-37
+86            android:hardwareAccelerated="true"
+86-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:71:13-47
+87            android:theme="@style/Theme.Dashboard" />
+87-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:70:13-51
+88        <activity
+88-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:72:9-74:40
+89            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityGrupoGraficoFaturamento"
+89-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:73:13-69
+90            android:exported="false" />
+90-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:74:13-37
+91        <activity
+91-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:75:9-77:40
+92            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityGraficoFaturamento"
+92-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:76:13-64
+93            android:exported="false" />
+93-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:77:13-37
+94        <activity
+94-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:78:9-81:52
+95            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityInfoApp"
+95-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:79:13-53
+96            android:exported="false"
+96-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:80:13-37
+97            android:screenOrientation="portrait" />
+97-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:81:13-49
+98        <activity
+98-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:82:9-85:52
+99            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAcessibilidade"
+99-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:83:13-60
+100            android:exported="false"
+100-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:84:13-37
+101            android:screenOrientation="portrait" />
+101-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:85:13-49
+102        <activity
+102-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:86:9-89:56
+103            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDialogPedido"
+103-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:87:13-58
+104            android:exported="false"
+104-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:88:13-37
+105            android:theme="@style/Theme.CriarDialog" />
+105-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:89:13-53
+106        <activity
+106-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:90:9-94:59
+107            android:name="com.example.rcksuporte05.rcksistemas.activity_.ActivityPedidoMain_"
+107-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:91:13-58
+108            android:exported="false"
+108-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:92:13-37
+109            android:theme="@style/AppTheme.NoActionBar"
+109-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:94:13-56
+110            android:windowSoftInputMode="adjustResize" />
+110-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:93:13-55
+111        <activity
+111-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:95:9-98:52
+112            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoAnexo"
+112-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:96:13-57
+113            android:exported="false"
+113-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:97:13-37
+114            android:screenOrientation="portrait" />
+114-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:98:13-49
+115        <activity
+115-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:99:9-103:54
+116            android:name="com.example.rcksuporte05.rcksistemas.activity_.ActivityLogin_"
+116-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:100:13-53
+117            android:exported="false"
+117-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:101:13-37
+118            android:screenOrientation="portrait"
+118-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:102:13-49
+119            android:theme="@style/Theme.Login2026" />
+119-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:103:13-51
+120        <activity
+120-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:104:9-108:81
+121            android:name="com.example.rcksuporte05.rcksistemas.activity.UpdateAppWhalleActivity"
+121-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:105:13-61
+122            android:exported="false"
+122-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:106:13-37
+123            android:screenOrientation="portrait"
+123-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:107:13-49
+124            android:theme="@style/Theme.MaterialComponents.Light.NoActionBar" />
+124-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:108:13-78
+125        <activity
+125-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:109:9-112:52
+126            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivitySincronia"
+126-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:110:13-55
+127            android:exported="false"
+127-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:111:13-37
+128            android:screenOrientation="portrait" />
+128-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:112:13-49
+129        <activity
+129-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:113:9-115:40
+130            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityTabelaAnalise"
+130-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:114:13-59
+131            android:exported="false" />
+131-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:115:13-37
+132        <activity
+132-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:116:9-120:59
+133            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityParticipacaoFaturamento"
+133-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:117:13-69
+134            android:exported="false"
+134-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:118:13-37
+135            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltro"
+135-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:119:13-70
+136            android:theme="@style/AppTheme.NoActionBar" />
+136-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:120:13-56
+137        <activity
+137-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:121:9-124:52
+138            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltro"
+138-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:122:13-56
+139            android:exported="false"
+139-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:123:13-37
+140            android:screenOrientation="portrait" />
+140-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:124:13-49
+141        <activity
+141-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:125:9-129:54
+142            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityRelatorioVisitas"
+142-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:126:13-62
+143            android:exported="false"
+143-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:127:13-37
+144            android:screenOrientation="portrait"
+144-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:128:13-49
+145            android:theme="@style/Theme.Dashboard" />
+145-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:129:13-51
+146        <activity
+146-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:130:9-133:52
+147            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoFinanceiroTKS"
+147-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:131:13-68
+148            android:exported="false"
+148-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:132:13-37
+149            android:screenOrientation="portrait" />
+149-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:133:13-49
+150        <activity
+150-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:134:9-137:52
+151            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCnpjCodigoAtivacao"
+151-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:135:13-64
+152            android:exported="false"
+152-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:136:13-37
+153            android:screenOrientation="portrait" />
+153-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:137:13-49
+154        <activity
+154-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:138:9-141:52
+155            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltroCobranca"
+155-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:139:13-64
+156            android:exported="false"
+156-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:140:13-37
+157            android:screenOrientation="portrait" />
+157-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:141:13-49
+158        <activity
+158-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:142:9-145:52
+159            android:name="com.example.rcksuporte05.rcksistemas.activity.CalendarioActivity"
+159-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:143:13-56
+160            android:exported="false"
+160-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:144:13-37
+161            android:screenOrientation="portrait" />
+161-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:145:13-49
+162        <activity
+162-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:146:9-148:40
+163            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroCobranca"
+163-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:147:13-64
+164            android:exported="false" />
+164-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:148:13-37
+165        <activity
+165-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:149:9-151:40
+166            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDataFiltroFinanceiro"
+166-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:150:13-66
+167            android:exported="false" />
+167-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:151:13-37
+168        <activity
+168-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:152:9-154:40
+169            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivitySobreApp"
+169-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:153:13-54
+170            android:exported="false" />
+170-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:154:13-37
+171        <activity
+171-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:155:9-157:40
+172            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivitySobre"
+172-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:156:13-51
+173            android:exported="false" />
+173-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:157:13-37
+174        <activity
+174-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:158:9-163:59
+175            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivitySemCobranca"
+175-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:159:13-57
+176            android:exported="false"
+176-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:160:13-37
+177            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal"
+177-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:161:13-69
+178            android:screenOrientation="portrait"
+178-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:162:13-49
+179            android:theme="@style/AppTheme.NoActionBar" />
+179-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:163:13-56
+180        <activity
+180-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:164:9-167:52
+181            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCobrancaContato"
+181-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:165:13-61
+182            android:exported="false"
+182-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:166:13-37
+183            android:screenOrientation="portrait" />
+183-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:167:13-49
+184        <activity android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCobrancaRecebimento" />
+184-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:168:9-74
+184-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:168:19-71
+185        <activity android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityBairro" />
+185-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:169:9-61
+185-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:169:19-58
+186        <activity
+186-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:170:9-174:59
+187            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCobranca"
+187-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:171:13-54
+188            android:exported="false"
+188-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:172:13-37
+189            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal"
+189-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:173:13-69
+190            android:theme="@style/AppTheme.NoActionBar" />
+190-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:174:13-56
+191        <activity
+191-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:175:9-178:56
+192            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDialogEstoqueSaldo"
+192-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:176:13-64
+193            android:exported="false"
+193-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:177:13-37
+194            android:theme="@style/Theme.CriarDialog" />
+194-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:178:13-53
+195        <activity
+195-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:179:9-182:52
+196            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityVideoAula"
+196-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:180:13-55
+197            android:exported="false"
+197-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:181:13-37
+198            android:screenOrientation="portrait" />
+198-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:182:13-49
+199        <activity
+199-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:183:9-186:56
+200            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDialogCliente"
+200-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:184:13-59
+201            android:exported="false"
+201-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:185:13-37
+202            android:theme="@style/Theme.CriarDialog" />
+202-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:186:13-53
+203        <activity
+203-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:187:9-190:56
+204            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDialogProduto"
+204-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:188:13-59
+205            android:exported="false"
+205-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:189:13-37
+206            android:theme="@style/Theme.CriarDialog" />
+206-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:190:13-53
+207        <activity
+207-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:191:9-197:59
+208            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityNovidadeVideo"
+208-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:192:13-59
+209            android:exported="false"
+209-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:193:13-37
+210            android:launchMode="singleTop"
+210-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:194:13-43
+211            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityNovidade"
+211-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:195:13-68
+212            android:screenOrientation="portrait"
+212-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:196:13-49
+213            android:theme="@style/AppTheme.NoActionBar" />
+213-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:197:13-56
+214        <activity android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityTabelasApp" />
+214-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:198:9-65
+214-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:198:19-62
+215        <activity
+215-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:199:9-211:20
+216            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityClienteDrawer"
+216-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:200:13-59
+217            android:exported="false"
+217-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:201:13-37
+218            android:launchMode="singleTop"
+218-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:202:13-43
+219            android:theme="@style/AppTheme.NoActionBar" >
+219-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:203:13-56
+220            <intent-filter>
+220-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:204:13-206:29
+221                <action android:name="android.intent.action.SEARCH" />
+221-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:17-71
+221-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:25-68
+222            </intent-filter>
+223
+224            <meta-data
+224-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:208:13-210:54
+225                android:name="android.app.searchable"
+225-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:209:17-54
+226                android:resource="@xml/searchable" />
+226-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:210:17-51
+227        </activity>
+228        <activity
+228-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:212:9-217:59
+229            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityNovidade"
+229-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:213:13-54
+230            android:exported="false"
+230-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:214:13-37
+231            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal"
+231-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:215:13-69
+232            android:screenOrientation="portrait"
+232-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:216:13-49
+233            android:theme="@style/AppTheme.NoActionBar" />
+233-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:217:13-56
+234        <activity
+234-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:218:9-220:40
+235            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoItensExportado"
+235-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:219:13-66
+236            android:exported="false" />
+236-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:220:13-37
+237        <activity
+237-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:221:9-223:40
+238            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoExportado"
+238-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:222:13-61
+239            android:exported="false" />
+239-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:223:13-37
+240        <activity
+240-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:224:9-226:40
+241            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityEmpresaCliente"
+241-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:225:13-60
+242            android:exported="false" />
+242-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:226:13-37
+243        <activity
+243-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:227:9-229:40
+244            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityUsuario"
+244-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:228:13-53
+245            android:exported="false" />
+245-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:229:13-37
+246        <activity
+246-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:230:9-242:20
+247            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoDrawer"
+247-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:231:13-59
+248            android:exported="false"
+248-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:232:13-37
+249            android:launchMode="singleTop"
+249-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:233:13-43
+250            android:theme="@style/AppTheme.NoActionBar" >
+250-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:234:13-56
+251            <intent-filter>
+251-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:204:13-206:29
+252                <action android:name="android.intent.action.SEARCH" />
+252-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:17-71
+252-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:25-68
+253            </intent-filter>
+254
+255            <meta-data
+255-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:208:13-210:54
+256                android:name="android.app.searchable"
+256-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:209:17-54
+257                android:resource="@xml/searchable" />
+257-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:210:17-51
+258        </activity>
+259        <activity
+259-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:243:9-248:59
+260            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityBiometriaCadastro"
+260-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:244:13-63
+261            android:exported="false"
+261-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:245:13-37
+262            android:launchMode="singleTop"
+262-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:246:13-43
+263            android:screenOrientation="portrait"
+263-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:247:13-49
+264            android:theme="@style/AppTheme.NoActionBar" />
+264-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:248:13-56
+265        <activity
+265-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:249:9-252:72
+266            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityEstoqueSaldo"
+266-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:250:13-58
+267            android:exported="false"
+267-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:251:13-37
+268            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal" />
+268-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:252:13-69
+269        <activity
+269-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:253:9-255:40
+270            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityTecnico"
+270-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:254:13-53
+271            android:exported="false" />
+271-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:255:13-37
+272        <activity
+272-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:256:9-258:40
+273            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityExportaImagem"
+273-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:257:13-59
+274            android:exported="false" />
+274-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:258:13-37
+275        <activity
+275-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:259:9-261:40
+276            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCampanhaDetalhe"
+276-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:260:13-61
+277            android:exported="false" />
+277-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:261:13-37
+278        <activity
+278-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:262:9-264:40
+279            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityItemLinhaProduto"
+279-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:263:13-62
+280            android:exported="false" />
+280-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:264:13-37
+281        <activity
+281-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:265:9-267:40
+282            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCampanhaItem"
+282-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:266:13-58
+283            android:exported="false" />
+283-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:267:13-37
+284        <activity
+284-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:268:9-270:40
+285            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCampanha"
+285-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:269:13-54
+286            android:exported="false" />
+286-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:270:13-37
+287        <activity
+287-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:271:9-274:72
+288            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityNotaFiscal"
+288-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:272:13-56
+289            android:exported="false"
+289-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:273:13-37
+290            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal" />
+290-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:274:13-69
+291        <activity
+291-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:275:9-278:72
+292            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFinanca"
+292-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:276:13-53
+293            android:exported="false"
+293-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:277:13-37
+294            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal" />
+294-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:278:13-69
+295        <activity
+295-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:279:9-281:40
+296            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoFinanceiro"
+296-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:280:13-65
+297            android:exported="false" />
+297-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:281:13-37
+298        <activity
+298-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:282:9-284:40
+299            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiro"
+299-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:283:13-56
+300            android:exported="false" />
+300-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:284:13-37
+301        <activity
+301-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:285:9-287:40
+302            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityNotificacao"
+302-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:286:13-57
+303            android:exported="false" />
+303-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:287:13-37
+304        <!--
+305         [START firebase_service]
+306        <service
+307            android:name=".java.MyFirebaseMessagingService"
+308            android:exported="false">
+309            <intent-filter>
+310                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+311            </intent-filter>
+312        </service>
+313        [END firebase_service]
+314        -->
+315        <activity
+315-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:299:9-301:40
+316            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAlerta"
+316-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:300:13-52
+317            android:exported="false" />
+317-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:301:13-37
+318        <activity
+318-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:302:9-304:40
+319            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipal"
+319-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:303:13-55
+320            android:exported="false" />
+320-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:304:13-37
+321        <activity
+321-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:305:9-309:52
+322            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityRecuperaSenha"
+322-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:306:13-59
+323            android:exported="false"
+323-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:307:13-37
+324            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.MainActivity"
+324-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:308:13-64
+325            android:screenOrientation="portrait" />
+325-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:309:13-49
+326        <activity
+326-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:310:9-312:40
+327            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPreferencia"
+327-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:311:13-57
+328            android:exported="false" />
+328-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:312:13-37
+329        <activity
+329-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:313:9-315:40
+330            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityConfiguracao"
+330-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:314:13-58
+331            android:exported="false" />
+331-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:315:13-37
+332        <activity
+332-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:316:9-319:67
+333            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAjuda"
+333-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:317:13-51
+334            android:exported="false"
+334-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:318:13-37
+335            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.MainActivity" />
+335-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:319:13-64
+336        <activity
+336-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:320:9-322:40
+337            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAnalisePedido"
+337-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:321:13-59
+338            android:exported="false" />
+338-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:322:13-37
+339        <activity
+339-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:323:9-326:76
+340            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoImagemZoom"
+340-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:324:13-63
+341            android:exported="false"
+341-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:325:13-37
+342            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoImagem" />
+342-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:326:13-73
+343        <activity
+343-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:327:9-330:70
+344            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoImagem"
+344-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:328:13-59
+345            android:exported="false"
+345-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:329:13-37
+346            android:parentActivityName="com.example.rcksuporte05.rcksistemas.activity.ActivityProduto" />
+346-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:330:13-67
+347        <!--
+348        Activity(s) não existe(m)
+349        <activity
+350            android:name=".fragment.ActivityProdutoImage"
+351            android:parentActivityName=".activity.ActivityProduto" />
+352        <activity android:name=".ActivityAddFotoAnexo" />
+353
+354        !
+355        -->
+356        <activity
+356-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:340:9-343:49
+357            android:name="com.example.rcksuporte05.rcksistemas.activity.MainActivity"
+357-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:341:13-50
+358            android:exported="false"
+358-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:342:13-37
+359            android:theme="@style/Theme.Main" />
+359-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:343:13-46
+360        <activity
+360-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:344:9-347:52
+361            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPrincipalOld"
+361-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:345:13-58
+362            android:exported="false"
+362-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:346:13-37
+363            android:screenOrientation="portrait" />
+363-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:347:13-49
+364        <activity
+364-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:348:9-360:20
+365            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCliente"
+365-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:349:13-53
+366            android:exported="false"
+366-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:350:13-37
+367            android:launchMode="singleTop"
+367-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:351:13-43
+368            android:theme="@style/AppTheme.NoActionBar" >
+368-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:352:13-56
+369            <intent-filter>
+369-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:204:13-206:29
+370                <action android:name="android.intent.action.SEARCH" />
+370-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:17-71
+370-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:25-68
+371            </intent-filter>
+372
+373            <meta-data
+373-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:208:13-210:54
+374                android:name="android.app.searchable"
+374-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:209:17-54
+375                android:resource="@xml/searchable" />
+375-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:210:17-51
+376        </activity>
+377        <activity
+377-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:361:9-374:20
+378            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProduto"
+378-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:362:13-53
+379            android:exported="false"
+379-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:363:13-37
+380            android:launchMode="singleTop"
+380-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:364:13-43
+381            android:screenOrientation="portrait"
+381-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:365:13-49
+382            android:theme="@style/AppTheme.NoActionBar" >
+382-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:366:13-56
+383            <intent-filter>
+383-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:204:13-206:29
+384                <action android:name="android.intent.action.SEARCH" />
+384-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:17-71
+384-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:205:25-68
+385            </intent-filter>
+386
+387            <meta-data
+387-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:208:13-210:54
+388                android:name="android.app.searchable"
+388-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:209:17-54
+389                android:resource="@xml/searchable" />
+389-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:210:17-51
+390        </activity>
+391        <activity
+391-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:375:9-384:20
+392            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivitySplash"
+392-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:376:13-52
+393            android:exported="true"
+393-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:377:13-36
+394            android:screenOrientation="portrait" >
+394-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:378:13-49
+395            <intent-filter>
+395-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:379:13-383:29
+396                <action android:name="android.intent.action.MAIN" />
+396-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:380:17-69
+396-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:380:25-66
+397
+398                <category android:name="android.intent.category.LAUNCHER" />
+398-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:382:17-77
+398-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:382:27-74
+399            </intent-filter>
+400        </activity>
+401        <activity
+401-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:385:9-388:55
+402            android:name="com.example.rcksuporte05.rcksistemas.activity.CadastroClienteMain"
+402-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:386:13-57
+403            android:exported="false"
+403-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:387:13-37
+404            android:theme="@style/Theme.Wizard2026" />
+404-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:388:13-52
+405        <activity
+405-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:389:9-393:59
+406            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoMain"
+406-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:390:13-56
+407            android:exported="false"
+407-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:391:13-37
+408            android:theme="@style/AppTheme.NoActionBar"
+408-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:393:13-56
+409            android:windowSoftInputMode="adjustResize" />
+409-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:392:13-55
+410        <activity
+410-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:394:9-396:40
+411            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProdutoPedido"
+411-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:395:13-59
+412            android:exported="false" />
+412-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:396:13-37
+413        <activity
+413-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:397:9-400:59
+414            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoPendente"
+414-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:398:13-60
+415            android:exported="false"
+415-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:399:13-37
+416            android:theme="@style/AppTheme.NoActionBar" />
+416-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:400:13-56
+417        <activity
+417-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:401:9-404:59
+418            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPedidoEnviado"
+418-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:402:13-59
+419            android:exported="false"
+419-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:403:13-37
+420            android:theme="@style/AppTheme.NoActionBar" />
+420-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:404:13-56
+421        <activity android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityContato" />
+421-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:405:9-62
+421-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:405:19-59
+422        <activity
+422-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:406:9-409:56
+423            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityDialogSincronia"
+423-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:407:13-61
+424            android:exported="false"
+424-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:408:13-37
+425            android:theme="@style/Theme.CriarDialog" />
+425-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:409:13-53
+426        <activity
+426-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:410:9-413:52
+427            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroResumo"
+427-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:411:13-62
+428            android:exported="false"
+428-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:412:13-37
+429            android:screenOrientation="portrait" />
+429-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:413:13-49
+430        <activity
+430-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:414:9-417:52
+431            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProspectCadastro"
+431-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:415:13-62
+432            android:exported="false"
+432-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:416:13-37
+433            android:screenOrientation="portrait" />
+433-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:417:13-49
+434        <activity
+434-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:418:9-420:40
+435            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFinanceiroDetalhe"
+435-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:419:13-63
+436            android:exported="false" />
+436-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:420:13-37
+437        <activity
+437-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:421:9-423:40
+438            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProspectEnviado"
+438-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:422:13-61
+439            android:exported="false" />
+439-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:423:13-37
+440        <activity
+440-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:424:9-427:59
+441            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityHistoricoVisitaProspect"
+441-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:425:13-69
+442            android:exported="false"
+442-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:426:13-37
+443            android:theme="@style/AppTheme.NoActionBar" />
+443-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:427:13-56
+444        <activity
+444-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:428:9-430:40
+445            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityVisita"
+445-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:429:13-52
+446            android:exported="false" />
+446-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:430:13-37
+447        <activity
+447-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:431:9-433:40
+448            android:name="com.example.rcksuporte05.rcksistemas.activity.LocationActivity"
+448-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:432:13-54
+449            android:exported="false" />
+449-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:433:13-37
+450        <activity
+450-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:434:9-436:40
+451            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityFoto"
+451-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:435:13-50
+452            android:exported="false" />
+452-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:436:13-37
+453        <activity
+453-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:437:9-440:59
+454            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProspectPendente"
+454-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:438:13-62
+455            android:exported="false"
+455-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:439:13-37
+456            android:theme="@style/AppTheme.NoActionBar" />
+456-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:440:13-56
+457        <activity
+457-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:441:9-443:40
+458            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAnaliseCredito"
+458-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:442:13-60
+459            android:exported="false" />
+459-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:443:13-37
+460        <activity
+460-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:444:9-446:40
+461            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityAnexoCadastro"
+461-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:445:13-59
+462            android:exported="false" />
+462-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:446:13-37
+463        <activity
+463-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:447:9-449:40
+464            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityContatoVendedor"
+464-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:448:13-61
+465            android:exported="false" />
+465-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:449:13-37
+466        <activity
+466-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:450:9-452:40
+467            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityCpfCnpjCliente"
+467-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:451:13-60
+468            android:exported="false" />
+468-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:452:13-37
+469        <activity
+469-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:453:9-455:40
+470            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityEstado"
+470-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:454:13-52
+471            android:exported="false" />
+471-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:455:13-37
+472        <activity
+472-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:456:9-458:40
+473            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityMunicipio"
+473-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:457:13-55
+474            android:exported="false" />
+474-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:458:13-37
+475        <activity
+475-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:459:9-461:40
+476            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityProspectValida"
+476-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:460:13-60
+477            android:exported="false" />
+477-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:461:13-37
+478
+479        <meta-data
+479-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:463:9-465:46
+480            android:name="com.google.android.gms.ads.APPLICATION_ID"
+480-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:464:13-69
+481            android:value="[ADMOB_APP_ID]" />
+481-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:465:13-43
+482        <meta-data
+482-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:466:9-468:57
+483            android:name="preloaded_fonts"
+483-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:467:13-43
+484            android:resource="@array/preloaded_fonts" />
+484-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:468:13-54
+485
+486        <provider
+487            android:name="androidx.core.content.FileProvider"
+487-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:471:13-62
+488            android:authorities="com.example.rcksuporte05.rcksistemas.provider"
+488-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:472:13-60
+489            android:exported="false"
+489-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:473:13-37
+490            android:grantUriPermissions="true" >
+490-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:474:13-47
+491            <meta-data
+491-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:475:13-477:58
+492                android:name="android.support.FILE_PROVIDER_PATHS"
+492-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:476:17-67
+493                android:resource="@xml/provider_paths" />
+493-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:477:17-55
+494        </provider>
+495
+496        <activity
+496-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:480:9-484:54
+497            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityExpansaoCarteira"
+497-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:481:13-62
+498            android:exported="false"
+498-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:482:13-37
+499            android:screenOrientation="portrait"
+499-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:483:13-49
+500            android:theme="@style/Theme.Login2026" />
+500-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:484:13-51
+501        <activity
+501-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:486:9-491:50
+502            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoMetas"
+502-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:487:13-64
+503            android:exported="false"
+503-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:488:13-37
+504            android:hardwareAccelerated="true"
+504-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:491:13-47
+505            android:theme="@style/Theme.Dashboard"
+505-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:490:13-51
+506            android:windowSoftInputMode="adjustResize" />
+506-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:489:13-55
+507        <activity
+507-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:492:9-496:50
+508            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPainelGraficoEquipe"
+508-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:493:13-65
+509            android:exported="false"
+509-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:494:13-37
+510            android:hardwareAccelerated="true"
+510-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:496:13-47
+511            android:theme="@style/Theme.Dashboard" />
+511-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:495:13-51
+512        <activity
+512-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:497:9-501:50
+513            android:name="com.example.rcksuporte05.rcksistemas.activity.ActivityPainelFinanceiro"
+513-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:498:13-62
+514            android:exported="false"
+514-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:499:13-37
+515            android:hardwareAccelerated="true"
+515-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:501:13-47
+516            android:theme="@style/Theme.Dashboard" />
+516-->C:\ProjetoAndroid\ProjetoRCK\RCKSISTEMAS-APP\app\src\main\AndroidManifest.xml:500:13-51
+517        <activity
+517-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:28:9-31:67
+518            android:name="androidx.biometric.DeviceCredentialHandlerActivity"
+518-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:29:13-78
+519            android:exported="true"
+519-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:30:13-36
+520            android:theme="@style/DeviceCredentialHandlerTheme" />
+520-->[androidx.biometric:biometric:1.0.1] C:\Users\User\.gradle\caches\8.13\transforms\f0f1ff48ea5effada9e0a247016bfb10\transformed\biometric-1.0.1\AndroidManifest.xml:31:13-64
+521        <activity
+521-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:23:9-27:75
+522            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+522-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:24:13-93
+523            android:excludeFromRecents="true"
+523-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:25:13-46
+524            android:exported="false"
+524-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:26:13-37
+525            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+525-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:27:13-72
+526        <!--
+527            Service handling Google Sign-In user revocation. For apps that do not integrate with
+528            Google Sign-In, this service will never be started.
+529        -->
+530        <service
+530-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:33:9-36:110
+531            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+531-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:34:13-89
+532            android:exported="true"
+532-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:35:13-36
+533            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" />
+533-->[com.google.android.gms:play-services-auth:16.0.1] C:\Users\User\.gradle\caches\8.13\transforms\964e823708348c55783b8d25f799d400\transformed\jetified-play-services-auth-16.0.1\AndroidManifest.xml:36:13-107
+534        <service
+534-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:14:9-23:19
+535            android:name="com.google.firebase.components.ComponentDiscoveryService"
+535-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:15:13-84
+536            android:directBootAware="true"
+536-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:32:13-43
+537            android:exported="false" >
+537-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:16:13-37
+538            <meta-data
+538-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:17:13-19:85
+539                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+539-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:18:17-122
+540                android:value="com.google.firebase.components.ComponentRegistrar" />
+540-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:19:17-82
+541            <meta-data
+541-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:20:13-22:85
+542                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+542-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:21:17-111
+543                android:value="com.google.firebase.components.ComponentRegistrar" />
+543-->[com.google.firebase:firebase-firestore:24.10.0] C:\Users\User\.gradle\caches\8.13\transforms\8deb5331c084432df8f5a7a18c0ec59a\transformed\jetified-firebase-firestore-24.10.0\AndroidManifest.xml:22:17-82
+544            <meta-data
+544-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:57:13-59:85
+545                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+545-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:58:17-122
+546                android:value="com.google.firebase.components.ComponentRegistrar" />
+546-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:59:17-82
+547            <meta-data
+547-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:60:13-62:85
+548                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+548-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:61:17-119
+549                android:value="com.google.firebase.components.ComponentRegistrar" />
+549-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:62:17-82
+550            <meta-data
+550-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:29:13-31:85
+551                android:name="com.google.firebase.components:com.google.firebase.database.FirebaseDatabaseKtxRegistrar"
+551-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:30:17-120
+552                android:value="com.google.firebase.components.ComponentRegistrar" />
+552-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:31:17-82
+553            <meta-data
+553-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:32:13-34:85
+554                android:name="com.google.firebase.components:com.google.firebase.database.DatabaseRegistrar"
+554-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:33:17-109
+555                android:value="com.google.firebase.components.ComponentRegistrar" />
+555-->[com.google.firebase:firebase-database:20.3.0] C:\Users\User\.gradle\caches\8.13\transforms\24e87fe165c321bd030f6443daec43f9\transformed\jetified-firebase-database-20.3.0\AndroidManifest.xml:34:17-82
+556            <meta-data
+556-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:37:13-39:85
+557                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+557-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:38:17-139
+558                android:value="com.google.firebase.components.ComponentRegistrar" />
+558-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:39:17-82
+559            <meta-data
+559-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:15:13-17:85
+560                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+560-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:16:17-130
+561                android:value="com.google.firebase.components.ComponentRegistrar" />
+561-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:17:17-82
+562            <meta-data
+562-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:18:13-20:85
+563                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+563-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:19:17-127
+564                android:value="com.google.firebase.components.ComponentRegistrar" />
+564-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\User\.gradle\caches\8.13\transforms\074c4a29aa90dcb798d8a15d25cb476b\transformed\jetified-firebase-installations-17.2.0\AndroidManifest.xml:20:17-82
+565            <meta-data
+565-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\0714fcbdb562d9dcd4936268981f05f4\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:12:13-14:85
+566                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+566-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\0714fcbdb562d9dcd4936268981f05f4\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:13:17-116
+567                android:value="com.google.firebase.components.ComponentRegistrar" />
+567-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\0714fcbdb562d9dcd4936268981f05f4\transformed\jetified-firebase-common-ktx-20.4.2\AndroidManifest.xml:14:17-82
+568            <meta-data
+568-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:35:13-37:85
+569                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+569-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:36:17-109
+570                android:value="com.google.firebase.components.ComponentRegistrar" />
+570-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:37:17-82
+571            <meta-data
+571-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\User\.gradle\caches\8.13\transforms\7140cb8fabf7809b82d766b7a6a61568\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:27:13-29:85
+572                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+572-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\User\.gradle\caches\8.13\transforms\7140cb8fabf7809b82d766b7a6a61568\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:28:17-115
+573                android:value="com.google.firebase.components.ComponentRegistrar" />
+573-->[com.google.firebase:firebase-datatransport:18.1.7] C:\Users\User\.gradle\caches\8.13\transforms\7140cb8fabf7809b82d766b7a6a61568\transformed\jetified-firebase-datatransport-18.1.7\AndroidManifest.xml:29:17-82
+574        </service>
+575
+576        <receiver
+576-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:29:9-40:20
+577            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+577-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:30:13-78
+578            android:exported="true"
+578-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:31:13-36
+579            android:permission="com.google.android.c2dm.permission.SEND" >
+579-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:32:13-73
+580            <intent-filter>
+580-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:33:13-35:29
+581                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+581-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:34:17-81
+581-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:34:25-78
+582            </intent-filter>
+583
+584            <meta-data
+584-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:37:13-39:40
+585                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+585-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:38:17-92
+586                android:value="true" />
+586-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:39:17-37
+587        </receiver>
+588        <!--
+589             FirebaseMessagingService performs security checks at runtime,
+590             but set to not exported to explicitly avoid allowing another app to call it.
+591        -->
+592        <service
+592-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:46:9-53:19
+593            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+593-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:47:13-82
+594            android:directBootAware="true"
+594-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:48:13-43
+595            android:exported="false" >
+595-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:49:13-37
+596            <intent-filter android:priority="-500" >
+596-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:50:13-52:29
+596-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:50:28-51
+597                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+597-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:51:17-78
+597-->[com.google.firebase:firebase-messaging:23.4.0] C:\Users\User\.gradle\caches\8.13\transforms\e8b1526427bbdbf4bd340de4f719253e\transformed\jetified-firebase-messaging-23.4.0\AndroidManifest.xml:51:25-75
+598            </intent-filter>
+599        </service>
+600
+601        <receiver
+601-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:29:9-33:20
+602            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+602-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:30:13-85
+603            android:enabled="true"
+603-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:31:13-35
+604            android:exported="false" >
+604-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:32:13-37
+605        </receiver>
+606
+607        <service
+607-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:35:9-38:40
+608            android:name="com.google.android.gms.measurement.AppMeasurementService"
+608-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:36:13-84
+609            android:enabled="true"
+609-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:37:13-35
+610            android:exported="false" />
+610-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:38:13-37
+611        <service
+611-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:39:9-43:72
+612            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+612-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:40:13-87
+613            android:enabled="true"
+613-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:41:13-35
+614            android:exported="false"
+614-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:42:13-37
+615            android:permission="android.permission.BIND_JOB_SERVICE" />
+615-->[com.google.android.gms:play-services-measurement:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\9c827f0d2a1389911987b309e7a66a7a\transformed\jetified-play-services-measurement-21.5.0\AndroidManifest.xml:43:13-69
+616
+617        <property
+617-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:30:9-32:61
+618            android:name="android.adservices.AD_SERVICES_CONFIG"
+618-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:31:13-65
+619            android:resource="@xml/ga_ad_services_config" />
+619-->[com.google.android.gms:play-services-measurement-api:21.5.0] C:\Users\User\.gradle\caches\8.13\transforms\a210326f314fc5632a33c481e14e4a11\transformed\jetified-play-services-measurement-api-21.5.0\AndroidManifest.xml:32:13-58
+620
+621        <provider
+621-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:23:9-28:39
+622            android:name="com.google.firebase.provider.FirebaseInitProvider"
+622-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:24:13-77
+623            android:authorities="com.example.rcksuporte05.rcksistemas.firebaseinitprovider"
+623-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:25:13-72
+624            android:directBootAware="true"
+624-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:26:13-43
+625            android:exported="false"
+625-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:27:13-37
+626            android:initOrder="100" />
+626-->[com.google.firebase:firebase-common:20.4.2] C:\Users\User\.gradle\caches\8.13\transforms\63dd73ab85a135a202bcad62b6b99d24\transformed\jetified-firebase-common-20.4.2\AndroidManifest.xml:28:13-36
+627
+628        <activity
+628-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\d86f6ce0183927242ea5ed7ae6d3795f\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+629            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+629-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\d86f6ce0183927242ea5ed7ae6d3795f\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+630            android:exported="false"
+630-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\d86f6ce0183927242ea5ed7ae6d3795f\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+631            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+631-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\d86f6ce0183927242ea5ed7ae6d3795f\transformed\jetified-play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+632
+633        <uses-library
+633-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\User\.gradle\caches\8.13\transforms\7d5bd9fc1059d0d5ec27f413b98e0703\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:23:9-25:40
+634            android:name="android.ext.adservices"
+634-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\User\.gradle\caches\8.13\transforms\7d5bd9fc1059d0d5ec27f413b98e0703\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:24:13-50
+635            android:required="false" />
+635-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\User\.gradle\caches\8.13\transforms\7d5bd9fc1059d0d5ec27f413b98e0703\transformed\jetified-ads-adservices-1.0.0-beta05\AndroidManifest.xml:25:13-37
+636
+637        <provider
+637-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+638            android:name="androidx.startup.InitializationProvider"
+638-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:25:13-67
+639            android:authorities="com.example.rcksuporte05.rcksistemas.androidx-startup"
+639-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:26:13-68
+640            android:exported="false" >
+640-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:27:13-37
+641            <meta-data
+641-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+642                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+642-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+643                android:value="androidx.startup" />
+643-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\User\.gradle\caches\8.13\transforms\b0b3f092711e7c35c71111026e4c3664\transformed\jetified-lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+644            <meta-data
+644-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+645                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+645-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+646                android:value="androidx.startup" />
+646-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+647        </provider>
+648
+649        <meta-data
+649-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\053bd5343dee6c52054cde662f0e56c9\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+650            android:name="com.google.android.gms.version"
+650-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\053bd5343dee6c52054cde662f0e56c9\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+651            android:value="@integer/google_play_services_version" />
+651-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\User\.gradle\caches\8.13\transforms\053bd5343dee6c52054cde662f0e56c9\transformed\jetified-play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+652
+653        <service
+653-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+654            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+654-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+655            android:exported="false" >
+655-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+656            <meta-data
+656-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+657                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+657-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+658                android:value="cct" />
+658-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\82d32eb077d5ece0d46cce57f283e31f\transformed\jetified-transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+659        </service>
+660        <service
+660-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+661            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+661-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+662            android:exported="false"
+662-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+663            android:permission="android.permission.BIND_JOB_SERVICE" >
+663-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+664        </service>
+665
+666        <receiver
+666-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+667            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+667-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+668            android:exported="false" />
+668-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\User\.gradle\caches\8.13\transforms\cce6ad341912c1d9381e9af1901532fa\transformed\jetified-transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+669        <receiver
+669-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+670            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+670-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+671            android:directBootAware="false"
+671-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+672            android:enabled="true"
+672-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+673            android:exported="true"
+673-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+674            android:permission="android.permission.DUMP" >
+674-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+675            <intent-filter>
+675-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+676                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+676-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+676-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+677            </intent-filter>
+678            <intent-filter>
+678-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+679                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+679-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+679-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+680            </intent-filter>
+681            <intent-filter>
+681-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+682                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+682-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+682-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+683            </intent-filter>
+684            <intent-filter>
+684-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+685                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+685-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+685-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\User\.gradle\caches\8.13\transforms\89a4022d7c71e563a0e219f97f0230d2\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+686            </intent-filter>
+687        </receiver>
+688    </application>
+689
+690</manifest>

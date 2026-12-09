@@ -15,3 +15,5 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+-dontwarn com.ibm.icu.text.Normalizer$Mode -dontwarn com.ibm.icu.text.Normalizer -dontwarn java.awt.Color -dontwarn org.conscrypt.Conscrypt -dontwarn org.conscrypt.OpenSSLProvider
+-keepattributes Annotation,Signature,InnerClasses -keepclassmembers class * { @com.google.gson.annotations.SerializedName <fields>; } -keep class com.example.rcksuporte05.rcksistemas.model.** { *; }

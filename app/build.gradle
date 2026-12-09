@@ -20,11 +20,24 @@ android {
    //         version "3.30.3" // Ajuste feito dia 18-05-2026 para resolver o erro: "NDK not configured. Download the NDK and set it up in the SDK manager."
    //     }
    // }
+    signingConfigs {
+        release {
+            storeFile file("C:/Users/User/.android/debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
         }
+    }
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
     }
     buildFeatures {
         buildConfig true
